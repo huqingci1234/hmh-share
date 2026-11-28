@@ -310,12 +310,111 @@
 
 
 
-  <div class="bg-white rounded-xl p-6 card-shadow mb-8 flex items-center gap-3">
-  <span class="w-1.5 h-8 bg-blue-500 rounded"></span>
-  <a href="https://huqingci1234.github.io/youhuyan-store/" target="_blank" rel="noopener noreferrer" class="resource-link text-xl font-bold no-underline animate-gradient-text">
-    Youhuyan 影视商城
-  </a>
-</div>
+  <section id="yhy-cine-hero" class="hero-main">
+  <div class="bg-flow" aria-hidden="true"></div>
+  <div class="hero-wrap">
+    <div class="hero-title-block">
+      <h1>尤湖沿 · 影视仓</h1>
+      <p class="hero-slogan">甄选全球好片，一仓尽揽光影</p>
+      <div class="hero-en">YOUHUYAN CINE WAREHOUSE</div>
+    </div>
+    <div class="category-card">
+      <div class="card-inner">
+        <div class="card-tag">主营类目</div>
+        <h2>影视商城</h2>
+        <p>海量精品影音资源，精心整理，随取随享。</p>
+        <div class="tags-line">
+          <span>精选资源</span>
+          <span>全球影库</span>
+          <span>持续更新</span>
+        </div>
+        <a href="https://huqingci1234.github.io/youhuyan-store/" target="_blank" rel="noopener noreferrer" class="enter-btn">立即进入</a>
+      </div>
+    </div>
+    <div class="tech-text">尤湖沿科技与 ChatGPT 联合提供技术支持</div>
+  </div>
+</section>
+<style>
+#yhy-cine-hero {
+  position:relative;width:100%;box-sizing:border-box;
+  padding:50px 20px;margin:0 0 32px;border-radius:22px;
+  overflow:hidden;isolation:isolate;background:#f4f8fc;
+}
+#yhy-cine-hero .bg-flow {
+  position:absolute;inset:-60px;z-index:0;
+  background:
+    radial-gradient(circle at 15% 20%,rgba(120,180,255,.22),transparent 45%),
+    radial-gradient(circle at 85% 10%,rgba(160,220,255,.18),transparent 45%),
+    radial-gradient(circle at 50% 90%,rgba(130,200,255,.15),transparent 45%);
+  animation:yhyCineGlide 16s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+@keyframes yhyCineGlide {
+  from {transform:translate3d(0,0,0) scale(1);}
+  to {transform:translate3d(12px,-8px,0) scale(1.08);}
+}
+#yhy-cine-hero .hero-wrap {position:relative;z-index:2;text-align:center;}
+#yhy-cine-hero .hero-title-block h1 {
+  margin:0;font-size:clamp(26px,4vw,40px);letter-spacing:4px;
+  line-height:1.35;color:#11223b;font-weight:800;
+}
+#yhy-cine-hero .hero-slogan {
+  margin:14px 0 10px;font-size:15px;color:#3b4b64;letter-spacing:2px;
+}
+#yhy-cine-hero .hero-en {
+  margin-bottom:36px;font-size:12px;letter-spacing:6px;color:#54779c;
+  overflow-wrap:anywhere;
+}
+#yhy-cine-hero .category-card {
+  display:block;width:100%;max-width:560px;margin:0 auto;padding:3px;
+  box-sizing:border-box;border-radius:26px;
+  background:linear-gradient(135deg,rgba(80,160,255,.35),rgba(130,210,255,.25),rgba(70,140,230,.35));
+  background-size:300% 300%;animation:yhyCineCardFlow 12s linear infinite;
+  box-shadow:0 18px 40px rgba(70,140,230,.12);
+}
+@keyframes yhyCineCardFlow {
+  0% {background-position:0% 50%;}
+  100% {background-position:300% 50%;}
+}
+#yhy-cine-hero .card-inner {
+  padding:36px 44px;border-radius:23px;background:rgba(255,255,255,.87);
+  box-sizing:border-box;
+}
+#yhy-cine-hero .card-tag {
+  display:inline-block;margin-bottom:16px;padding:6px 12px;border-radius:999px;
+  color:#2563eb;background:rgba(37,99,235,.12);font-size:12px;letter-spacing:3px;
+}
+#yhy-cine-hero .card-inner h2 {
+  margin:0 0 12px;color:#11223b;font-size:30px;line-height:1.35;font-weight:700;
+}
+#yhy-cine-hero .card-inner > p {margin:0 0 22px;color:#445570;line-height:1.7;}
+#yhy-cine-hero .tags-line {
+  display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:28px;
+}
+#yhy-cine-hero .tags-line span {
+  padding:7px 13px;border-radius:999px;color:#2563eb;
+  background:rgba(37,99,235,.08);font-size:13px;
+}
+#yhy-cine-hero .enter-btn {
+  display:inline-block;padding:13px 30px;border-radius:999px;
+  color:#fff!important;background:linear-gradient(135deg,#2563eb,#60a5fa);
+  box-shadow:0 14px 26px rgba(37,99,235,.25);font-size:15px;
+  text-decoration:none;transition:transform .3s ease;
+}
+#yhy-cine-hero .enter-btn:hover {transform:translateY(-3px);}
+#yhy-cine-hero .tech-text {
+  margin-top:34px;color:#667892;font-size:12px;letter-spacing:1px;line-height:1.7;
+}
+@media (max-width:600px) {
+  #yhy-cine-hero {padding:38px 14px;}
+  #yhy-cine-hero .card-inner {padding:24px 22px;}
+  #yhy-cine-hero .hero-en {letter-spacing:3px;margin-bottom:28px;}
+  #yhy-cine-hero .hero-title-block h1 {letter-spacing:2px;}
+}
+@media (prefers-reduced-motion:reduce) {
+  #yhy-cine-hero .bg-flow,#yhy-cine-hero .category-card {animation:none!important;}
+}
+</style>
 <div class="bg-white rounded-xl p-6 card-shadow mb-8 flex items-center gap-3" style="height:72px;">
   <span class="w-1.5 h-8 rounded bar-anim"></span>
   <a href="https://huqingci1234.github.io/vpn-mall/" target="_blank" rel="noopener noreferrer"
