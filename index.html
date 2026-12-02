@@ -299,6 +299,10 @@
       <span>软件资源</span>
       <span>资源更新</span>
     </div>
+    <div class="yhy-rf-entry">
+      <a href="https://huqingci1234.github.io/resource-hub/interface-library/" target="_blank" rel="noopener noreferrer">立即访问公开资源库</a>
+      <div class="yhy-rf-entry-url">https://huqingci1234.github.io/resource-hub/interface-library/</div>
+    </div>
     <div class="yhy-rf-footer">
       <span>持续整理 · 自由分享 · 定期更新</span>
       <strong>尤湖沿科技联合 ChatGPT 提供技术与支持</strong>
@@ -404,6 +408,41 @@
   font-size:13px;
   font-weight:650;
   box-shadow:0 4px 13px rgba(59,127,167,.07);
+}
+#yhy-resource-feature .yhy-rf-entry {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:9px;
+  margin-top:20px;
+}
+#yhy-resource-feature .yhy-rf-entry a {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:42px;
+  padding:10px 20px;
+  border:1px solid rgba(45,126,169,.25);
+  border-radius:999px;
+  background:linear-gradient(105deg,#e5f7ff,#e7fff5 52%,#f8eaff);
+  color:#155b82;
+  font-size:14px;
+  font-weight:800;
+  text-decoration:none;
+  box-shadow:0 5px 16px rgba(49,111,151,.13);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+#yhy-resource-feature .yhy-rf-entry a:hover {
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(49,111,151,.2);
+}
+#yhy-resource-feature .yhy-rf-entry-url {
+  color:#176fa8;
+  font-size:12px;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+  text-decoration:underline;
+  text-underline-offset:3px;
 }
 #yhy-resource-feature .yhy-rf-footer {
   display:flex;
