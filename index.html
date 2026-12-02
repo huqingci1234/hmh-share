@@ -256,6 +256,54 @@
     </style>
 </head>
 <body class="bg-transparent text-slate-800">
+
+<!-- 尤湖沿资源更新：打开弹窗 + 固定置顶入口（独立样式，不影响原页面） -->
+<style>
+#yhy-update-pin{position:fixed;top:12px;right:12px;z-index:99990;border:1px solid rgba(255,255,255,.8);border-radius:999px;padding:10px 16px;background:linear-gradient(110deg,#0877d8,#7c3aed,#e64c9b);color:#fff;font-size:14px;font-weight:800;box-shadow:0 5px 18px rgba(20,70,130,.28);cursor:pointer}
+#yhy-update-overlay{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,20,38,.68)}
+#yhy-update-dialog{position:relative;width:min(560px,100%);max-height:88vh;overflow:auto;border-radius:20px;padding:24px 20px;background:linear-gradient(145deg,#fff,#f0f8ff 55%,#fff3fa);color:#18324b;box-shadow:0 18px 60px rgba(0,0,0,.3)}
+#yhy-update-dialog h2{margin:0 40px 16px 0;font-size:23px;font-weight:850;color:#164b78}
+#yhy-update-dialog h3{margin:18px 0 8px;font-size:17px;font-weight:800;color:#245b83}
+#yhy-update-dialog p{margin:7px 0;line-height:1.75;font-size:14px;overflow-wrap:anywhere}
+#yhy-update-dialog a{color:#0875c9;text-decoration:underline;overflow-wrap:anywhere}
+#yhy-update-dialog .yhy-update-code{padding:10px 12px;border-radius:10px;background:#eaf3fb;color:#234b6c;overflow-wrap:anywhere}
+#yhy-update-close{position:absolute;top:13px;right:14px;width:34px;height:34px;border:0;border-radius:50%;background:#e5eef7;color:#24445e;font-size:22px;cursor:pointer}
+#yhy-update-dismiss{display:block;width:100%;margin-top:20px;padding:12px;border:0;border-radius:12px;background:linear-gradient(100deg,#1677d2,#7951d5);color:#fff;font-size:15px;font-weight:800;cursor:pointer}
+@media(max-width:520px){#yhy-update-pin{top:8px;right:8px;padding:9px 12px;font-size:12px}#yhy-update-dialog{padding:22px 16px}#yhy-update-dialog h2{font-size:20px}}
+</style>
+<button id="yhy-update-pin" type="button" aria-label="打开资源更新公告">📌 资源更新公告</button>
+<div id="yhy-update-overlay" role="dialog" aria-modal="true" aria-labelledby="yhy-update-title">
+  <div id="yhy-update-dialog">
+    <button id="yhy-update-close" type="button" aria-label="关闭公告">×</button>
+    <h2 id="yhy-update-title">尤湖沿资源更新公告</h2>
+    <p><strong>QQ群：956979768</strong></p>
+    <h3>迅雷更新</h3>
+    <p>资源更新地址见迅雷链接即可</p>
+    <p class="yhy-update-code">口令：尤湖沿资源分享｜复制后打开迅雷直接跳转</p>
+    <p><a href="https://pan.xunlei.com/s/VP7Agr2MJjR-m3buibeFRFOGA1?pwd=agid#" target="_blank" rel="noopener noreferrer">点击打开迅雷更新资源</a></p>
+    <h3>夸克更新</h3>
+    <p>夸克网盘给你分享了「影仓合集(手机版和TV版)」，点击链接或复制整段内容，打开「夸克APP」即可获取。</p>
+    <p class="yhy-update-code">祄已七七及并词斯冉二加汢 /~ce533cSr2k~:/</p>
+    <p>链接：<a href="https://pan.quark.cn/s/6a4f42031446" target="_blank" rel="noopener noreferrer">https://pan.quark.cn/s/6a4f42031446</a></p>
+    <button id="yhy-update-dismiss" type="button">我已查看，进入网站</button>
+  </div>
+</div>
+<script>
+(function(){
+  var overlay=document.getElementById("yhy-update-overlay");
+  var pin=document.getElementById("yhy-update-pin");
+  var close=document.getElementById("yhy-update-close");
+  var dismiss=document.getElementById("yhy-update-dismiss");
+  function hide(){if(overlay)overlay.style.display="none";}
+  function show(){if(overlay)overlay.style.display="flex";}
+  if(pin)pin.addEventListener("click",show);
+  if(close)close.addEventListener("click",hide);
+  if(dismiss)dismiss.addEventListener("click",hide);
+  if(overlay)overlay.addEventListener("click",function(e){if(e.target===overlay)hide();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")hide();});
+})();
+</script>
+
     <!-- 头部标题（主包和地址顺序调换） -->
     <header class="bg-white card-shadow py-6">
    <div class="text-center my-4">
