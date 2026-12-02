@@ -283,6 +283,170 @@
     </a>
   </div>
 </div>
+
+<!-- 尤湖沿环球资源站：独立模块，样式仅作用于本模块 -->
+<section id="yhy-resource-feature" aria-label="尤湖沿环球资源站">
+  <div class="yhy-rf-colorwash" aria-hidden="true"></div>
+  <div class="yhy-rf-sweep" aria-hidden="true"></div>
+  <div class="yhy-rf-content">
+    <div class="yhy-rf-eyebrow"><span class="yhy-rf-dot"></span> YOUHUYAN · RESOURCE COLLECTION</div>
+    <h2>尤湖沿 · 环球资源站</h2>
+    <div class="yhy-rf-en">YOUHUYAN GLOBAL RESOURCE HUB</div>
+    <p class="yhy-rf-slogan">发现优质资源 · 关注最新动态 · 让分享更简单</p>
+    <div class="yhy-rf-tags">
+      <span>影视接口</span>
+      <span>综合接口</span>
+      <span>软件资源</span>
+      <span>资源更新</span>
+    </div>
+    <div class="yhy-rf-footer">
+      <span>持续整理 · 自由分享 · 定期更新</span>
+      <strong>尤湖沿科技联合 ChatGPT 提供技术与支持</strong>
+    </div>
+  </div>
+</section>
+<style>
+/* 全部选择器限定在 #yhy-resource-feature 内，避免污染主站其他模块 */
+#yhy-resource-feature {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  box-sizing:border-box;
+  width:calc(100% - 32px);
+  max-width:900px;
+  margin:18px auto 28px;
+  padding:clamp(28px,5vw,48px) 18px;
+  border:1px solid rgba(255,255,255,.92);
+  border-radius:24px;
+  background:linear-gradient(125deg,#f3fbff 0%,#fff7fc 48%,#f0fff8 100%);
+  box-shadow:0 12px 34px rgba(49,111,151,.15);
+  text-align:center;
+}
+#yhy-resource-feature * { box-sizing:border-box; }
+#yhy-resource-feature .yhy-rf-colorwash {
+  position:absolute;
+  z-index:-2;
+  inset:-35%;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 18% 25%,rgba(73,196,255,.46),transparent 36%),
+    radial-gradient(ellipse at 82% 28%,rgba(255,132,190,.38),transparent 35%),
+    radial-gradient(ellipse at 52% 85%,rgba(73,218,165,.40),transparent 38%),
+    radial-gradient(ellipse at 50% 50%,rgba(157,143,255,.28),transparent 43%);
+  animation:yhyResourceColorDrift 15s ease-in-out infinite alternate;
+}
+#yhy-resource-feature .yhy-rf-sweep {
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(110deg,transparent 28%,rgba(255,255,255,.08) 40%,rgba(255,255,255,.72) 50%,rgba(255,255,255,.10) 60%,transparent 73%);
+  background-size:220% 100%;
+  animation:yhyResourceSweep 8s linear infinite;
+}
+#yhy-resource-feature .yhy-rf-content { position:relative; z-index:1; }
+#yhy-resource-feature .yhy-rf-eyebrow {
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:7px 14px;
+  border:1px solid rgba(65,132,171,.22);
+  border-radius:999px;
+  background:rgba(255,255,255,.88);
+  color:#34769b;
+  font-size:11px;
+  font-weight:750;
+  letter-spacing:2px;
+}
+#yhy-resource-feature .yhy-rf-dot {
+  width:8px;height:8px;flex:0 0 8px;border-radius:50%;
+  background:#24bf8c;
+  box-shadow:0 0 0 4px rgba(36,191,140,.14);
+}
+#yhy-resource-feature h2 {
+  margin:22px 0 8px;
+  color:#173d5b;
+  font-size:clamp(27px,5.6vw,46px);
+  font-weight:850;
+  line-height:1.28;
+  letter-spacing:1px;
+  text-shadow:0 2px 0 rgba(255,255,255,.95),0 5px 16px rgba(255,255,255,.45);
+}
+#yhy-resource-feature .yhy-rf-en {
+  color:#467c9d;
+  font-size:clamp(10px,1.8vw,13px);
+  font-weight:800;
+  letter-spacing:clamp(1.5px,.7vw,4px);
+  overflow-wrap:anywhere;
+}
+#yhy-resource-feature .yhy-rf-slogan {
+  margin:20px auto;
+  color:#365f7a;
+  font-size:clamp(14px,2.2vw,18px);
+  font-weight:600;
+  line-height:1.8;
+  letter-spacing:.5px;
+  text-shadow:0 1px 0 rgba(255,255,255,.9);
+}
+#yhy-resource-feature .yhy-rf-tags {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:9px;
+}
+#yhy-resource-feature .yhy-rf-tags span {
+  display:inline-block;
+  padding:8px 14px;
+  border:1px solid rgba(71,145,185,.22);
+  border-radius:999px;
+  background:rgba(255,255,255,.9);
+  color:#2d688b;
+  font-size:13px;
+  font-weight:650;
+  box-shadow:0 4px 13px rgba(59,127,167,.07);
+}
+#yhy-resource-feature .yhy-rf-footer {
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  margin-top:22px;
+  color:#4d7189;
+  font-size:12px;
+  line-height:1.75;
+  text-shadow:0 1px 0 rgba(255,255,255,.95);
+}
+#yhy-resource-feature .yhy-rf-footer strong {
+  color:#285f80;
+  font-size:13px;
+  font-weight:750;
+}
+@keyframes yhyResourceColorDrift {
+  0% { transform:translate3d(-1%,0,0) scale(1); }
+  50% { transform:translate3d(2%,2%,0) scale(1.06); }
+  100% { transform:translate3d(-1%,-2%,0) scale(1.03); }
+}
+@keyframes yhyResourceSweep {
+  0% { background-position:120% 0; }
+  100% { background-position:-120% 0; }
+}
+@media(max-width:600px) {
+  #yhy-resource-feature {
+    width:calc(100% - 22px);
+    margin:15px auto 22px;
+    padding:30px 13px;
+    border-radius:20px;
+  }
+  #yhy-resource-feature h2 { letter-spacing:0; margin-top:20px; }
+  #yhy-resource-feature .yhy-rf-slogan { margin:17px auto; }
+  #yhy-resource-feature .yhy-rf-tags { gap:7px; }
+  #yhy-resource-feature .yhy-rf-tags span { padding:7px 11px; font-size:12px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #yhy-resource-feature .yhy-rf-colorwash,
+  #yhy-resource-feature .yhy-rf-sweep { animation:none!important; }
+}
+</style>
+
 <div class="bg-white rounded-xl p-6 card-shadow mb-8 flex items-center gap-3">
   <span class="w-1.5 h-8 bg-blue-500 rounded"></span>
   <a href="https://www.kdocs.cn/l/cmfvbvbUmeks" target="_blank" rel="noopener noreferrer" class="resource-link text-xl font-bold no-underline animate-gradient-text">追剧APP最新资源</a>
