@@ -640,6 +640,108 @@
   #yhy-cine-hero .bg-flow {animation:none!important;}
 }
 </style>
+<!-- 酷我音乐会员版：置于 VPN 商城上方，并保留独立间距 -->
+<section id="kuwo-membership-feature" aria-label="酷我音乐永久会员版">
+  <span class="kuwo-blue-bar" aria-hidden="true"></span>
+  <div class="kuwo-membership-info">
+    <h2>酷我音乐永久会员版Windows和手机版</h2>
+    <p>尤湖沿科技和ChatGPT共同维护</p>
+  </div>
+  <span class="kuwo-membership-arrow" aria-hidden="true">›</span>
+</section>
+<style>
+#kuwo-membership-feature {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  width:calc(100% - 32px);
+  max-width:1280px;
+  min-height:76px;
+  box-sizing:border-box;
+  margin:0 auto 16px;
+  padding:16px 20px;
+  border:1px solid rgba(110,180,225,.42);
+  border-radius:16px;
+  background:linear-gradient(115deg,#c6e8ff,#e7d8ff,#ff ddeb,#c9f5e4,#c6e8ff);
+  background-size:250% 250%;
+  animation:kuwoColorFlow 8s ease infinite;
+  box-shadow:0 7px 22px rgba(70,140,190,.14);
+}
+#kuwo-membership-feature::after {
+  content:"";
+  position:absolute;
+  z-index:1;
+  top:-40%;
+  left:-65%;
+  width:35%;
+  height:180%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.68),transparent);
+  transform:skewX(-22deg);
+  animation:kuwoSweep 5s ease-in-out infinite;
+  pointer-events:none;
+}
+#kuwo-membership-feature .kuwo-blue-bar {
+  position:relative;
+  z-index:2;
+  display:block;
+  flex:0 0 4px;
+  width:4px;
+  height:38px;
+  border-radius:5px;
+  background:#2588ff;
+}
+#kuwo-membership-feature .kuwo-membership-info {
+  position:relative;
+  z-index:2;
+  min-width:0;
+  flex:1;
+}
+#kuwo-membership-feature h2 {
+  margin:0;
+  color:#214b70;
+  font-size:clamp(15px,2vw,19px);
+  line-height:1.55;
+  font-weight:800;
+  overflow-wrap:anywhere;
+}
+#kuwo-membership-feature p {
+  margin:3px 0 0;
+  color:#426f91;
+  font-size:12px;
+  line-height:1.5;
+}
+#kuwo-membership-feature .kuwo-membership-arrow {
+  position:relative;
+  z-index:2;
+  flex:0 0 auto;
+  color:#347baa;
+  font-size:25px;
+  line-height:1;
+}
+@keyframes kuwoColorFlow {
+  0%,100% {background-position:0% 50%;}
+  50% {background-position:100% 50%;}
+}
+@keyframes kuwoSweep {
+  0%,15% {left:-65%;opacity:0;}
+  25% {opacity:.85;}
+  65%,100% {left:135%;opacity:0;}
+}
+@media(max-width:600px) {
+  #kuwo-membership-feature {
+    width:calc(100% - 24px);
+    padding:16px 15px;
+    margin-bottom:16px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  #kuwo-membership-feature,
+  #kuwo-membership-feature::after {animation:none!important;}
+}
+</style>
 <div id="vpn-mall-feature" class="rounded-xl p-6 card-shadow mb-8 flex items-center gap-3">
   <span class="vpn-mall-accent" aria-hidden="true"></span>
   <a href="https://huqingci1234.github.io/vpn-mall/" target="_blank" rel="noopener noreferrer">
