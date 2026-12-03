@@ -630,13 +630,93 @@
   #yhy-cine-hero .bg-flow,#yhy-cine-hero .category-card {animation:none!important;}
 }
 </style>
-<div class="bg-white rounded-xl p-6 card-shadow mb-8 flex items-center gap-3" style="height:72px;">
-  <span class="w-1.5 h-8 rounded bar-anim"></span>
-  <a href="https://huqingci1234.github.io/vpn-mall/" target="_blank" rel="noopener noreferrer"
-     class="text-shine font-bold text-lg md:text-xl tracking-wide">
+<div id="vpn-mall-feature" class="rounded-xl p-6 card-shadow mb-8 flex items-center gap-3">
+  <span class="vpn-mall-accent" aria-hidden="true"></span>
+  <a href="https://huqingci1234.github.io/vpn-mall/" target="_blank" rel="noopener noreferrer">
     VPN商城（尤湖沿科技提供技术与支持）
   </a>
 </div>
+<style>
+/* VPN商城独立动态卡片：蓝色竖条与流动文字，不影响其他模块 */
+#vpn-mall-feature {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  width:calc(100% - 32px);
+  max-width:1280px;
+  min-height:72px;
+  height:auto;
+  margin:0 auto 32px;
+  box-sizing:border-box;
+  background:linear-gradient(110deg,#ffffff,#f2f8ff,#eefaff,#ffffff);
+  background-size:260% 100%;
+  animation:vpnMallCardFlow 8s ease-in-out infinite;
+}
+#vpn-mall-feature .vpn-mall-accent {
+  position:relative;
+  display:block;
+  flex:0 0 6px;
+  width:6px;
+  height:34px;
+  border-radius:999px;
+  background:linear-gradient(180deg,#38bdf8,#2563eb,#6366f1);
+  box-shadow:0 0 12px rgba(37,99,235,.35);
+  overflow:hidden;
+}
+#vpn-mall-feature .vpn-mall-accent::after {
+  content:"";
+  position:absolute;
+  inset:-60% 0;
+  background:linear-gradient(180deg,transparent,rgba(255,255,255,.95),transparent);
+  animation:vpnMallBarShine 2.4s ease-in-out infinite;
+}
+#vpn-mall-feature > a {
+  position:relative;
+  z-index:1;
+  min-width:0;
+  color:#1765c1;
+  font-size:clamp(16px,1.8vw,20px);
+  line-height:1.6;
+  font-weight:800;
+  letter-spacing:.4px;
+  text-decoration:none;
+  background:linear-gradient(90deg,#1557b0,#2697e8,#514bd5,#1557b0);
+  background-size:220% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:vpnMallTextFlow 5s linear infinite;
+}
+#vpn-mall-feature > a:hover {
+  text-decoration:underline;
+  text-underline-offset:5px;
+}
+@keyframes vpnMallCardFlow {
+  0%,100% {background-position:0% 50%;}
+  50% {background-position:100% 50%;}
+}
+@keyframes vpnMallTextFlow {
+  to {background-position:220% center;}
+}
+@keyframes vpnMallBarShine {
+  0% {transform:translateY(-65%);opacity:0;}
+  25%,70% {opacity:1;}
+  100% {transform:translateY(65%);opacity:0;}
+}
+@media (max-width:600px) {
+  #vpn-mall-feature {
+    width:calc(100% - 24px);
+    padding:18px 16px;
+    gap:11px;
+  }
+  #vpn-mall-feature .vpn-mall-accent {height:30px;}
+}
+@media (prefers-reduced-motion:reduce) {
+  #vpn-mall-feature,
+  #vpn-mall-feature .vpn-mall-accent::after,
+  #vpn-mall-feature > a {animation:none!important;}
+}
+</style>
 <style>
 .aurora-link-card-v3 {
   position:relative;
