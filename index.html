@@ -647,7 +647,9 @@
     <h2>酷我音乐永久会员版Windows和手机版</h2>
     <p>尤湖沿科技和ChatGPT共同维护</p>
   </div>
-  <span class="kuwo-membership-arrow" aria-hidden="true">›</span>
+  <a class="kuwo-download-button"
+     href="https://pan.xunlei.com/s/VP7Agr2MJjR-m3buibeFRFOGA1?pwd=agid"
+     target="_blank" rel="noopener noreferrer">点击下载</a>
 </section>
 <style>
 #kuwo-membership-feature {
@@ -713,13 +715,29 @@
   font-size:12px;
   line-height:1.5;
 }
-#kuwo-membership-feature .kuwo-membership-arrow {
+#kuwo-membership-feature .kuwo-download-button {
   position:relative;
   z-index:2;
   flex:0 0 auto;
-  color:#347baa;
-  font-size:25px;
-  line-height:1;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:36px;
+  padding:8px 16px;
+  border:1px solid rgba(37,136,255,.28);
+  border-radius:999px;
+  background:linear-gradient(110deg,#2588ff,#4aa8f5);
+  color:#fff;
+  font-size:14px;
+  font-weight:700;
+  line-height:1.2;
+  text-decoration:none;
+  white-space:nowrap;
+  box-shadow:0 3px 10px rgba(37,136,255,.2);
+}
+#kuwo-membership-feature .kuwo-download-button:hover {
+  filter:brightness(1.06);
+  box-shadow:0 5px 14px rgba(37,136,255,.28);
 }
 @keyframes kuwoColorFlow {
   0%,100% {background-position:0% 50%;}
