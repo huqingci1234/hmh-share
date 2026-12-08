@@ -1181,7 +1181,18 @@ https://pan.xunlei.com/s/VP7Agr2MJjR-m3buibeFRFOGA1?pwd=agid#
 }
 </style>
 
-<!-- 更新公告模块已按要求移除 -->
+<div class="bg-white rounded-xl p-6 card-shadow mb-8">
+    <h3>📢 更新公告</h3>
+    <div id="notice-content"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+fetch("./notice.md")
+.then(res=>res.text())
+.then(text=>{
+    document.getElementById("notice-content").innerHTML = marked.parse(text);
+})
+</script>
 
 
 <div class="rounded-xl p-6 card-shadow mb-8 relative overflow-hidden" style="background: linear-gradient(120deg, #fef3c7, #fce7f3, #dbeafe, #d1fae5); background-size: 400% 400%; animation: gradientMove 3s ease infinite;">
