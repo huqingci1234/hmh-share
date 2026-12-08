@@ -91,66 +91,46 @@
 
 /* 2. 下面是最新卡片的样式，全部复制进去 */
 .yu-card-wrap{
-  position: relative;
-  overflow: hidden;
-  border-radius: 16px;
-  background: #ffffff;
-  box-shadow: 0 4px 16px rgba(0,0,0,.08);
-  padding: 24px;
-  margin-bottom: 32px;
+  position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;
+  width:min(100%,860px);margin:20px 0 32px;padding:24px;
+  border:1px solid rgba(126,151,205,.34);border-radius:20px;
+  background:linear-gradient(128deg,#101d35 0%,#17213e 48%,#281b3d 100%);
+  box-shadow:0 12px 30px rgba(10,18,42,.22),inset 0 0 22px rgba(135,160,255,.07);
 }
-.yu-content{
-  position: relative;
-  z-index: 2;
+.yu-content{position:relative;z-index:3}
+.yu-title{margin:0 0 10px;color:#f4f7ff;font-size:22px;line-height:1.5;font-weight:800}
+.yu-platform{
+  display:inline-flex;align-items:center;margin:0 0 13px;padding:5px 12px;
+  border:1px solid rgba(67,230,202,.55);border-radius:999px;color:#c9fff3;
+  background:linear-gradient(100deg,rgba(0,210,180,.22),rgba(92,112,255,.22));
+  font-size:13px;font-weight:750;letter-spacing:.3px
 }
-.yu-title{
-  font-size: 22px;
-  font-weight: 700;
-  color: #1f2937;
-  margin-bottom: 12px;
+.yu-link{display:inline-block;color:#9bc5ff;font-size:15px;line-height:1.7;word-break:break-all;text-decoration:none}
+.yu-link:hover{color:#fff;text-decoration:underline}
+.yu-card-wrap:before,.yu-card-wrap:after,.yu-light{
+  position:absolute;z-index:1;pointer-events:none;content:"";border-radius:50%;filter:blur(34px)
 }
-.yu-link{
-  color: #3b82f6;
-  font-size: 16px;
-  word-break: break-all;
-  text-decoration: none;
+.yu-card-wrap:before{
+  width:190px;height:190px;left:-85px;top:-105px;
+  background:radial-gradient(circle,rgba(0,235,195,.72),rgba(0,235,195,0) 72%);
+  animation:yuGlowA 7s ease-in-out infinite alternate
 }
-.yu-link:hover{ text-decoration: underline; }
-
-.yu-light{
-  position: absolute;
-  top: -50%;
-  left: -30%;
-  width: 40%;
-  height: 200%;
-  background: linear-gradient(115deg, transparent, rgba(96,165,250,.35), transparent);
-  transform: rotate(15deg);
-  filter: blur(6px);
-  pointer-events: none;
-  z-index: 1;
+.yu-card-wrap:after{
+  width:210px;height:210px;right:-95px;bottom:-125px;
+  background:radial-gradient(circle,rgba(255,65,150,.66),rgba(255,65,150,0) 72%);
+  animation:yuGlowB 8s ease-in-out infinite alternate
 }
-.yu-light-one{
-  left: -30%;
-  animation: yuSweep 4s ease-in-out infinite;
-}
-.yu-light-two{
-  left: 10%;
-  background: linear-gradient(115deg, transparent, rgba(94,234,212,.30), transparent);
-  animation: yuSweep 4s ease-in-out infinite;
-  animation-delay: 1.3s;
-}
-.yu-light-three{
-  left: 50%;
-  background: linear-gradient(115deg, transparent, rgba(168,85,247,.28), transparent);
-  animation: yuSweep 4s ease-in-out infinite;
-  animation-delay: 2.6s;
-}
-@keyframes yuSweep {
-  0%   { transform: translateX(0) rotate(15deg);      opacity: 0; }
-  20%  { opacity: 1; }
-  80%  { opacity: 1; }
-  100% { transform: translateX(360%) rotate(15deg);   opacity: 0; }
-}
+.yu-light{width:160px;height:160px;opacity:.5}
+.yu-light-one{left:34%;top:-105px;background:radial-gradient(circle,rgba(115,100,255,.7),transparent 70%);animation:yuGlowC 8s ease-in-out infinite alternate}
+.yu-light-two{left:42%;bottom:-115px;background:radial-gradient(circle,rgba(255,177,55,.62),transparent 70%);animation:yuGlowD 9s ease-in-out infinite alternate}
+.yu-light-three{right:12%;top:38%;background:radial-gradient(circle,rgba(40,190,255,.55),transparent 70%);animation:yuGlowE 10s ease-in-out infinite alternate}
+@keyframes yuGlowA{from{transform:translate(-5px,-4px)}to{transform:translate(48px,35px)}}
+@keyframes yuGlowB{from{transform:translate(8px,6px)}to{transform:translate(-45px,-32px)}}
+@keyframes yuGlowC{from{transform:translate(22px,0)}to{transform:translate(-35px,48px)}}
+@keyframes yuGlowD{from{transform:translate(-18px,12px)}to{transform:translate(30px,-38px)}}
+@keyframes yuGlowE{from{transform:translate(0,-18px)}to{transform:translate(-45px,25px)}}
+@media(max-width:600px){.yu-card-wrap{width:100%;padding:19px 16px;border-radius:17px}.yu-title{font-size:19px}.yu-link{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.yu-card-wrap:before,.yu-card-wrap:after,.yu-light{animation:none!important}}
    /* ===== QQ群扫光特效 ===== */
 .qq-card {
   position: relative;
@@ -254,6 +234,12 @@
             body::before, body::after { animation: none !important; }
         }
     </style>
+
+<style>
+/* 仅微调这张资源卡片：桌面靠左并略加宽，不影响其他模块 */
+@media(min-width:768px){#lower-content-area > .yu-card-wrap{width:min(100%,860px)!important;max-width:860px!important;margin-left:0!important;margin-right:auto!important}}
+@media(max-width:767px){#lower-content-area > .yu-card-wrap{width:100%!important;margin-left:0!important;margin-right:0!important}}
+</style>
 </head>
 <body class="bg-transparent text-slate-800">
 
@@ -317,7 +303,8 @@
   <div class="yu-light yu-light-two"></div>
   <div class="yu-light yu-light-three"></div>
   <div class="yu-content">
-    <h1 class="yu-title" style="margin:0 0 8px 0;font-size:16px;font-weight:600;">直播 + 点播源的壳子，安装即用！</h1>
+    <h1 class="yu-title">直播 + 点播源的壳子，安装即用！</h1>
+    <span class="yu-platform">全平台支持</span><br>
     <a class="yu-link" href="https://www.yuque.com/r/note/d8dcfc29-b083-4215-95ae-6149034b5da1" target="_blank" rel="noopener noreferrer" style="color:#2563eb;text-decoration:none;word-break:break-all;">
       https://www.yuque.com/r/note/d8dcfc29-b083-4215-95ae-6149034b5da1
     </a>
