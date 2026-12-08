@@ -311,12 +311,17 @@
   </div>
 </div>
 
-<!-- 直播 + 点播源资源入口：放在尤湖沿资源官网下方 -->
-<div class="rounded-xl p-6 card-shadow mb-8" style="background:linear-gradient(135deg,#eff6ff,#f5f3ff,#ecfeff);border:1px solid #bfdbfe;">
-  <h3 class="text-lg font-bold mb-3" style="color:#1e3a8a;">直播 + 点播源的壳子，安装即用！</h3>
-  <a href="https://www.yuque.com/r/note/d8dcfc29-b083-4215-95ae-6149034b5da1" target="_blank" rel="noopener noreferrer" class="break-all" style="color:#2563eb;text-decoration:underline;">
-    https://www.yuque.com/r/note/d8dcfc29-b083-4215-95ae-6149034b5da1
-  </a>
+<!-- 直播 + 点播源资源入口：放在尤湖沿资源官网下方，沿用原有扫光动画 -->
+<div class="yu-card-wrap">
+  <div class="yu-light yu-light-one"></div>
+  <div class="yu-light yu-light-two"></div>
+  <div class="yu-light yu-light-three"></div>
+  <div class="yu-content">
+    <h1 class="yu-title" style="margin:0 0 8px 0;font-size:16px;font-weight:600;">直播 + 点播源的壳子，安装即用！</h1>
+    <a class="yu-link" href="https://www.yuque.com/r/note/d8dcfc29-b083-4215-95ae-6149034b5da1" target="_blank" rel="noopener noreferrer" style="color:#2563eb;text-decoration:none;word-break:break-all;">
+      https://www.yuque.com/r/note/d8dcfc29-b083-4215-95ae-6149034b5da1
+    </a>
+  </div>
 </div>
 
 <style>
@@ -1176,18 +1181,7 @@ https://pan.xunlei.com/s/VP7Agr2MJjR-m3buibeFRFOGA1?pwd=agid#
 }
 </style>
 
-<div class="bg-white rounded-xl p-6 card-shadow mb-8">
-    <h3>📢 更新公告</h3>
-    <div id="notice-content"></div>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-<script>
-fetch("./notice.md")
-.then(res=>res.text())
-.then(text=>{
-    document.getElementById("notice-content").innerHTML = marked.parse(text);
-})
-</script>
+<!-- 更新公告模块已按要求移除 -->
 
 
 <div class="rounded-xl p-6 card-shadow mb-8 relative overflow-hidden" style="background: linear-gradient(120deg, #fef3c7, #fce7f3, #dbeafe, #d1fae5); background-size: 400% 400%; animation: gradientMove 3s ease infinite;">
