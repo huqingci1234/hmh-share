@@ -97,6 +97,10 @@
   background:linear-gradient(128deg,#101d35 0%,#17213e 48%,#281b3d 100%);
   box-shadow:0 12px 30px rgba(10,18,42,.22),inset 0 0 22px rgba(135,160,255,.07);
 }
+.yu-border-ring{position:absolute;inset:0;z-index:2;overflow:hidden;border-radius:inherit;pointer-events:none}
+.yu-border-ring:before{content:"";position:absolute;inset:-150%;background:conic-gradient(from 0deg,transparent 0 62%,#00f5d4 68%,#38bdf8 74%,#a78bfa 80%,#fb7185 86%,#fbbf24 92%,transparent 98%);animation:yuRingSpin 3.6s linear infinite}
+.yu-border-ring:after{content:"";position:absolute;inset:2px;border-radius:inherit;background:linear-gradient(128deg,#101d35 0%,#17213e 48%,#281b3d 100%)}
+@keyframes yuRingSpin{to{transform:rotate(360deg)}}
 .yu-content{position:relative;z-index:3}
 .yu-title{margin:0 0 10px;color:#f4f7ff;font-size:22px;line-height:1.5;font-weight:800}
 .yu-platform{
@@ -130,7 +134,7 @@
 @keyframes yuGlowD{from{transform:translate(-18px,12px)}to{transform:translate(30px,-38px)}}
 @keyframes yuGlowE{from{transform:translate(0,-18px)}to{transform:translate(-45px,25px)}}
 @media(max-width:600px){.yu-card-wrap{width:100%;padding:19px 16px;border-radius:17px}.yu-title{font-size:19px}.yu-link{font-size:14px}}
-@media(prefers-reduced-motion:reduce){.yu-card-wrap:before,.yu-card-wrap:after,.yu-light{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.yu-card-wrap:before,.yu-card-wrap:after,.yu-light,.yu-border-ring:before{animation:none!important}}
    /* ===== QQ群扫光特效 ===== */
 .qq-card {
   position: relative;
@@ -299,6 +303,7 @@
 
 <!-- 直播 + 点播源资源入口：放在尤湖沿资源官网下方，沿用原有扫光动画 -->
 <div class="yu-card-wrap">
+  <div class="yu-border-ring" aria-hidden="true"></div>
   <div class="yu-light yu-light-one"></div>
   <div class="yu-light yu-light-two"></div>
   <div class="yu-light yu-light-three"></div>
