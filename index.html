@@ -244,6 +244,30 @@
 @media(min-width:768px){#lower-content-area > .yu-card-wrap{width:min(100%,860px)!important;max-width:860px!important;margin-left:0!important;margin-right:auto!important}}
 @media(max-width:767px){#lower-content-area > .yu-card-wrap{width:100%!important;margin-left:0!important;margin-right:0!important}}
 </style>
+
+<style>
+/* 仅作用于「影视仓和可视配置教程」卡片：明亮渐变流光，3秒循环 */
+.tutorial-glow-shell{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border-radius:16px;
+  padding:2px;
+  background:#eaf4ff;
+}
+.tutorial-glow-shell::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-130%;
+  background:conic-gradient(from 0deg,#39d9ff 0deg,#8b7bff 75deg,#ff79c8 145deg,#ffd166 220deg,#5eead4 290deg,#39d9ff 360deg);
+  animation:tutorialGlowSpin 3s linear infinite;
+}
+.tutorial-glow-inner{position:relative;z-index:1;min-height:100%}
+@keyframes tutorialGlowSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.tutorial-glow-shell::before{animation:none}}
+</style>
+
 </head>
 <body class="bg-transparent text-slate-800">
 
@@ -286,7 +310,8 @@
 </section>
 
         <!-- 影视仓和可视配置教程 彩虹标题 + 金山文档卡片 -->
-<div class="bg-white rounded-xl p-6 card-shadow mb-8">
+<div class="tutorial-glow-shell mb-8">
+<div class="tutorial-glow-inner bg-white rounded-xl p-6 card-shadow">
 <h2 class="text-xl font-semibold border-l-4 border-blue-500 pl-[12px]">
 
 
@@ -300,7 +325,7 @@
     </div>
   </div>
 </div>
-
+</div>
 <div class="yu-box">
   <div class="yu-flow-layer"></div>
   <div class="yu-inner">
