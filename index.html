@@ -331,17 +331,17 @@
 
 <!-- 新增：主播推荐APP卡片；独立样式，仅影响本卡片 -->
 <style>
-#host-app-card{position:relative;isolation:isolate;overflow:hidden;margin:0 auto 28px;padding:4px;border-radius:22px;background:conic-gradient(from 0deg,#8b5cf6,#f472b6,#fb923c,#facc15,#8b5cf6);box-shadow:0 8px 24px rgba(124,58,237,.16)}
-#host-app-card .host-app-inner{position:relative;overflow:hidden;border-radius:19px;padding:clamp(18px,4vw,30px);background:radial-gradient(circle at 8% 8%,rgba(196,181,253,.55),transparent 35%),radial-gradient(circle at 95% 95%,rgba(251,146,60,.22),transparent 34%),linear-gradient(135deg,#fffaf2 0%,#fff 48%,#fff1f5 100%)}
-#host-app-card .host-app-tag{display:inline-flex;align-items:center;gap:7px;padding:7px 15px;border-radius:999px;background:linear-gradient(100deg,#f97316,#ef4444);color:#fff;font-size:14px;font-weight:800;box-shadow:0 4px 12px rgba(239,68,68,.2)}
+#host-app-card{position:relative;isolation:isolate;overflow:hidden;margin:0 auto 28px;padding:4px;border-radius:22px;background:conic-gradient(from 0deg,#8b5cf6,#f472b6,#fb923c,#facc15,#8b5cf6);background-size:100% 100%;box-shadow:0 8px 24px rgba(124,58,237,.18);animation:hostCardFloat 5s ease-in-out infinite,hostBorderHue 9s linear infinite}
+#host-app-card .host-app-inner{position:relative;overflow:hidden;border-radius:19px;padding:clamp(18px,4vw,30px);background:radial-gradient(circle at 8% 8%,rgba(196,181,253,.55),transparent 35%),radial-gradient(circle at 95% 95%,rgba(251,146,60,.22),transparent 34%),linear-gradient(135deg,#fffaf2 0%,#fff 48%,#fff1f5 100%)}\n#host-app-card .host-app-inner:before{content:"";position:absolute;inset:-60% auto -60% -45%;width:32%;transform:rotate(18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);pointer-events:none;animation:hostSheen 6s ease-in-out infinite}
+#host-app-card .host-app-tag{display:inline-flex;align-items:center;gap:7px;padding:7px 15px;border-radius:999px;background:linear-gradient(100deg,#f97316,#ef4444);color:#fff;font-size:14px;font-weight:800;box-shadow:0 4px 12px rgba(239,68,68,.2);background-size:200% 100%;animation:hostTagGlow 3.5s ease-in-out infinite}
 #host-app-card .host-app-title{margin:12px 0 4px;color:#30245f;font-size:clamp(25px,5vw,36px);font-weight:900;letter-spacing:1px;line-height:1.25}
 #host-app-card .host-app-subtitle{margin:0 0 18px;color:#76518e;font-size:14px;font-weight:600}
 #host-app-card .host-app-doc{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0;padding:15px 14px;border:1px solid #e6d5ff;border-radius:16px;background:linear-gradient(110deg,#f3e8ff,#fff1f2);color:#5728a5;font-size:clamp(16px,3.8vw,21px);font-weight:800;text-align:center;text-decoration:none;box-shadow:0 4px 12px rgba(124,58,237,.08)}
-#host-app-card .host-app-cta{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0;padding:16px 18px;border:2px solid rgba(255,255,255,.9);border-radius:999px;background:linear-gradient(100deg,#ff9f0a 0%,#ff5b35 52%,#ef2948 100%);color:#fff!important;font-size:clamp(19px,4.5vw,26px);font-weight:900;text-align:center;text-decoration:none;box-shadow:0 7px 18px rgba(239,68,68,.24);transition:transform .18s ease,filter .18s ease}
+#host-app-card .host-app-cta{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0;padding:16px 18px;border:2px solid rgba(255,255,255,.9);border-radius:999px;background:linear-gradient(100deg,#ff9f0a 0%,#ff5b35 52%,#ef2948 100%);color:#fff!important;font-size:clamp(19px,4.5vw,26px);font-weight:900;text-align:center;text-decoration:none;box-shadow:0 7px 18px rgba(239,68,68,.24);transition:transform .18s ease,filter .18s ease;animation:hostCtaPulse 2.4s ease-in-out infinite}
 #host-app-card .host-app-cta:hover{transform:translateY(-2px);filter:saturate(1.08)}
 #host-app-card .host-app-url{display:block;margin-top:12px;padding:12px 14px;border:1px solid #eadcff;border-radius:13px;background:rgba(255,255,255,.82);color:#5132a2!important;font-size:14px;font-weight:650;line-height:1.6;text-align:center;overflow-wrap:anywhere;text-decoration:underline}
 #host-app-card .host-app-help{margin:15px 0 0;padding:12px 14px;border-radius:13px;background:linear-gradient(100deg,#fff4d6,#ffe8e8);color:#62412d;font-size:14px;font-weight:700;line-height:1.7;text-align:center}
-#host-app-card .host-app-help strong{color:#dc2626;font-size:16px}
+#host-app-card .host-app-help strong{color:#dc2626;font-size:16px}\n#host-app-card .host-app-contact{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-top:8px}\n#host-app-card .host-app-contact span{display:inline-block;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.75);color:#6845a0}\n@keyframes hostCardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}\n@keyframes hostBorderHue{to{filter:hue-rotate(360deg)}}\n@keyframes hostSheen{0%,18%{left:-45%}55%,100%{left:125%}}\n@keyframes hostTagGlow{0%,100%{filter:saturate(1)}50%{filter:saturate(1.35) brightness(1.06)}}\n@keyframes hostCtaPulse{0%,100%{transform:scale(1);box-shadow:0 7px 18px rgba(239,68,68,.22)}50%{transform:scale(1.018);box-shadow:0 10px 25px rgba(239,68,68,.34)}}\n@media(prefers-reduced-motion:reduce){#host-app-card,#host-app-card *{animation:none!important;transition:none!important}}
 </style>
 <section id="host-app-card" aria-label="主播推荐APP">
   <div class="host-app-inner">
@@ -355,7 +355,7 @@
       <span aria-hidden="true">👆</span> 立即查看推荐内容 <span aria-hidden="true">➜</span>
     </a>
     <a class="host-app-url" href="https://www.kdocs.cn/l/cbFymS0SXCcA" target="_blank" rel="noopener noreferrer">https://www.kdocs.cn/l/cbFymS0SXCcA</a>
-    <p class="host-app-help">如果有问题或者软件失效，可以联系群主或者微信：<strong>89181207</strong></p>
+    <div class="host-app-help">如果有问题或者软件失效，可以联系群主<br><div class="host-app-contact"><span>QQ群：<strong>571111598</strong></span><span>微信：<strong>89181207</strong></span></div></div>
   </div>
 </section>
 
