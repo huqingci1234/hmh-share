@@ -2020,6 +2020,37 @@ https://pan.xunlei.com/s/VP7Agr2MJjR-m3buibeFRFOGA1?pwd=agid#
  #yhy-resource-feature{transition:box-shadow .2s ease,border-color .2s ease}
  #yhy-resource-feature:hover{box-shadow:0 20px 48px rgba(41,119,170,.16)!important}
 }
+
+/* 资源库链接专属标记与入口强调 */
+#yhy-resource-feature .yhy-rf-entry{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+#yhy-resource-feature .yhy-rf-entry>a:first-child{
+ display:inline-flex;align-items:center;justify-content:center;gap:10px;
+ width:100%;min-height:58px;padding:16px 22px;border-radius:15px;
+ background:linear-gradient(100deg,#087fd0 0%,#08a6b5 100%)!important;
+ color:#fff!important;font-size:18px;font-weight:850;letter-spacing:.4px;
+ text-decoration:none!important;border:2px solid #fff;
+ box-shadow:0 8px 22px rgba(8,127,208,.24),0 0 0 3px rgba(8,166,181,.13);
+}
+#yhy-resource-feature .yhy-rf-entry>a:first-child:before{
+ content:"↗";display:inline-flex;align-items:center;justify-content:center;
+ width:27px;height:27px;border-radius:50%;background:rgba(255,255,255,.2);
+ font-size:19px;font-weight:900
+}
+#yhy-resource-feature .yhy-rf-entry>a:first-child:after{
+ content:"官方资源库";font-size:11px;font-weight:800;letter-spacing:.5px;
+ padding:5px 9px;border-radius:999px;background:#fff;color:#087e9d
+}
+#yhy-resource-feature .yhy-rf-entry>a.yhy-rf-entry-url{
+ display:block;padding:13px 15px;border:1px dashed #8fc9e5;border-radius:12px;
+ background:rgba(255,255,255,.88);color:#176b9c!important;
+ font-size:13px;font-weight:700;line-height:1.6;text-align:center;
+ text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere
+}
+#yhy-resource-feature .yhy-rf-entry>a:first-child:hover{filter:brightness(1.06);transform:translateY(-1px)}
+@media(max-width:520px){
+ #yhy-resource-feature .yhy-rf-entry>a:first-child{font-size:16px;padding:14px 12px;gap:7px}
+ #yhy-resource-feature .yhy-rf-entry>a:first-child:after{font-size:10px}
+}
 </style>
 
 </body>
