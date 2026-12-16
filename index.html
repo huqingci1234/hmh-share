@@ -2035,6 +2035,17 @@ https://pan.xunlei.com/s/VP7Agr2MJjR-m3buibeFRFOGA1?pwd=agid#
  #yhy-resource-feature{transition:box-shadow .25s ease,border-color .25s ease}
  #yhy-resource-feature:hover{box-shadow:0 22px 56px rgba(56,119,160,.19),0 4px 14px rgba(72,158,190,.10),inset 0 1px 0 #fff!important}
 }
+
+/* 保留资源库入口的醒目标识 */
+#yhy-resource-feature .yhy-rf-entry>a:first-child:before{
+ content:"↗";display:inline-flex;align-items:center;justify-content:center;
+ width:27px;height:27px;border-radius:50%;background:rgba(255,255,255,.2);
+ font-size:19px;font-weight:900
+}
+#yhy-resource-feature .yhy-rf-entry>a:first-child:after{
+ content:"官方资源库";font-size:11px;font-weight:800;letter-spacing:.5px;
+ padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.96);color:#087e9d
+}
 </style>
 
 </body>
