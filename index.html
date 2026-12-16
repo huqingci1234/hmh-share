@@ -1991,64 +1991,49 @@ https://pan.xunlei.com/s/VP7Agr2MJjR-m3buibeFRFOGA1?pwd=agid#
 
 
 <style id="yhy-resource-feature-refresh-2026">
+/* 仅优化原卡片的背景、色彩层次、边框与光影；不改动内容和布局 */
 #yhy-resource-feature{
-  background:linear-gradient(135deg,#f4fbff 0%,#e8f5ff 48%,#effcf8 100%) !important;
-  border:1px solid #c9e5f7 !important;
-  box-shadow:0 16px 42px rgba(41,119,170,.12) !important;
-  color:#24445f !important;
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(120,220,255,.34),transparent 38%),
+    radial-gradient(ellipse at 96% 8%,rgba(190,169,255,.25),transparent 36%),
+    radial-gradient(ellipse at 70% 100%,rgba(115,232,197,.24),transparent 42%),
+    linear-gradient(135deg,#ffffff 0%,#f1f9ff 42%,#f4fbff 72%,#f2fff9 100%) !important;
+  border:1px solid rgba(135,194,225,.72) !important;
+  box-shadow:0 18px 48px rgba(56,119,160,.15),0 3px 12px rgba(72,158,190,.08),inset 0 1px 0 rgba(255,255,255,.98) !important;
+  color:#244b68 !important;
 }
-#yhy-resource-feature .yhy-rf-content{color:#36566f !important}
-#yhy-resource-feature h2{color:#123d60 !important;text-shadow:none !important}
-#yhy-resource-feature p{color:#45647d !important}
-#yhy-resource-feature .yhy-rf-eyebrow,
-#yhy-resource-feature [class*="eyebrow"]{color:#087e8b !important}
-#yhy-resource-feature a{color:#0879c9 !important}
-#yhy-resource-feature a.yhy-rf-button,
-#yhy-resource-feature .yhy-rf-button{
-  background:linear-gradient(100deg,#168bd5,#12a9b4) !important;
-  color:#fff !important;border:0 !important;
-  box-shadow:0 8px 20px rgba(20,139,190,.2) !important;
+#yhy-resource-feature .yhy-rf-colorwash{
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(65,190,255,.42),transparent 36%),
+    radial-gradient(ellipse at 88% 20%,rgba(173,143,255,.30),transparent 34%),
+    radial-gradient(ellipse at 48% 92%,rgba(62,211,165,.32),transparent 39%),
+    radial-gradient(ellipse at 55% 48%,rgba(255,190,218,.16),transparent 46%) !important;
+  opacity:1 !important;
 }
-#yhy-resource-feature [class*="tag"],
-#yhy-resource-feature [class*="badge"]{
-  background:rgba(255,255,255,.82) !important;
-  border:1px solid #c9e6f2 !important;color:#26718b !important;
+#yhy-resource-feature .yhy-rf-sweep{
+  background:linear-gradient(112deg,transparent 25%,rgba(255,255,255,.12) 39%,rgba(255,255,255,.68) 50%,rgba(255,255,255,.12) 61%,transparent 75%) !important;
 }
-#yhy-resource-feature *{text-shadow:none}
-@media(prefers-reduced-motion:no-preference){
- #yhy-resource-feature{transition:box-shadow .2s ease,border-color .2s ease}
- #yhy-resource-feature:hover{box-shadow:0 20px 48px rgba(41,119,170,.16)!important}
-}
-
-/* 资源库链接专属标记与入口强调 */
-#yhy-resource-feature .yhy-rf-entry{display:flex;flex-direction:column;gap:12px;margin-top:22px}
-#yhy-resource-feature .yhy-rf-entry>a:first-child{
- display:inline-flex;align-items:center;justify-content:center;gap:10px;
- width:100%;min-height:58px;padding:16px 22px;border-radius:15px;
- background:linear-gradient(100deg,#087fd0 0%,#08a6b5 100%)!important;
- color:#fff!important;font-size:18px;font-weight:850;letter-spacing:.4px;
- text-decoration:none!important;border:2px solid #fff;
- box-shadow:0 8px 22px rgba(8,127,208,.24),0 0 0 3px rgba(8,166,181,.13);
-}
-#yhy-resource-feature .yhy-rf-entry>a:first-child:before{
- content:"↗";display:inline-flex;align-items:center;justify-content:center;
- width:27px;height:27px;border-radius:50%;background:rgba(255,255,255,.2);
- font-size:19px;font-weight:900
-}
-#yhy-resource-feature .yhy-rf-entry>a:first-child:after{
- content:"官方资源库";font-size:11px;font-weight:800;letter-spacing:.5px;
- padding:5px 9px;border-radius:999px;background:#fff;color:#087e9d
+#yhy-resource-feature .yhy-rf-tags span{
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(237,249,255,.94)) !important;
+  border-color:rgba(112,177,211,.42) !important;
+  box-shadow:0 5px 15px rgba(68,135,174,.10),inset 0 1px 0 #fff !important;
 }
 #yhy-resource-feature .yhy-rf-entry>a.yhy-rf-entry-url{
- display:block;padding:13px 15px;border:1px dashed #8fc9e5;border-radius:12px;
- background:rgba(255,255,255,.88);color:#176b9c!important;
- font-size:13px;font-weight:700;line-height:1.6;text-align:center;
- text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere
+  background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(235,248,255,.96)) !important;
+  border:1px dashed #83bddb !important;
+  box-shadow:inset 0 1px 0 #fff,0 4px 14px rgba(70,140,180,.08) !important;
 }
-#yhy-resource-feature .yhy-rf-entry>a:first-child:hover{filter:brightness(1.06);transform:translateY(-1px)}
-@media(max-width:520px){
- #yhy-resource-feature .yhy-rf-entry>a:first-child{font-size:16px;padding:14px 12px;gap:7px}
- #yhy-resource-feature .yhy-rf-entry>a:first-child:after{font-size:10px}
+#yhy-resource-feature .yhy-rf-entry>a:first-child{
+  background:linear-gradient(105deg,#168bd5 0%,#12a9bd 55%,#24b99b 100%) !important;
+  box-shadow:0 9px 22px rgba(20,139,190,.22),0 0 0 3px rgba(75,190,196,.12),inset 0 1px 0 rgba(255,255,255,.3) !important;
+}
+#yhy-resource-feature .yhy-rf-entry>a:first-child:after{
+  background:rgba(255,255,255,.96) !important;
+  color:#087e9d !important;
+}
+@media(prefers-reduced-motion:no-preference){
+ #yhy-resource-feature{transition:box-shadow .25s ease,border-color .25s ease}
+ #yhy-resource-feature:hover{box-shadow:0 22px 56px rgba(56,119,160,.19),0 4px 14px rgba(72,158,190,.10),inset 0 1px 0 #fff!important}
 }
 </style>
 
