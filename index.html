@@ -340,6 +340,32 @@ fetch("./notice.md")
 </div>
 </div>
 
+<!-- 影视音乐持续更新：独立入口卡片 -->
+<style id="movie-music-update-style">
+#movie-music-update-card{position:relative;isolation:isolate;overflow:hidden;margin:0 auto 28px;padding:4px;border-radius:22px;background:conic-gradient(from 0deg,#06b6d4,#3b82f6,#8b5cf6,#ec4899,#06b6d4);box-shadow:0 9px 26px rgba(59,130,246,.18);animation:mmCardFloat 6s ease-in-out infinite}
+#movie-music-update-card .mm-inner{position:relative;overflow:hidden;border-radius:19px;padding:clamp(19px,4vw,30px);background:radial-gradient(circle at 8% 8%,rgba(125,211,252,.48),transparent 36%),radial-gradient(circle at 95% 95%,rgba(196,181,253,.28),transparent 36%),linear-gradient(135deg,#effaff 0%,#fff 52%,#f5f0ff 100%)}
+#movie-music-update-card .mm-tag{display:inline-flex;padding:7px 14px;border-radius:999px;background:linear-gradient(100deg,#0891b2,#6366f1);color:#fff;font-size:13px;font-weight:850;box-shadow:0 4px 12px rgba(59,130,246,.18)}
+#movie-music-update-card h2{margin:13px 0 7px;color:#183b68;font-size:clamp(23px,4.8vw,32px);font-weight:900;line-height:1.35}
+#movie-music-update-card .mm-desc{margin:0 0 17px;color:#526b8b;font-size:14px;line-height:1.8}
+#movie-music-update-card .mm-cta{display:flex;align-items:center;justify-content:center;gap:9px;margin:12px 0;padding:15px 16px;border:2px solid rgba(255,255,255,.92);border-radius:999px;background:linear-gradient(100deg,#0891b2,#2563eb 55%,#7c3aed);color:#fff!important;font-size:17px;font-weight:900;text-align:center;text-decoration:none;box-shadow:0 7px 18px rgba(37,99,235,.2);transition:transform .2s ease,filter .2s ease}
+#movie-music-update-card .mm-cta:hover{transform:translateY(-2px);filter:saturate(1.12)}
+#movie-music-update-card .mm-url{display:block;margin-top:10px;padding:12px 14px;border:1px solid #c7d2fe;border-radius:13px;background:rgba(255,255,255,.86);color:#3155a2!important;font-size:13px;font-weight:650;line-height:1.7;text-align:center;overflow-wrap:anywhere;text-decoration:underline}
+#movie-music-update-card .mm-foot{margin:13px 0 0;color:#64748b;font-size:12px;line-height:1.7;text-align:center}
+@keyframes mmCardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){#movie-music-update-card{animation:none}#movie-music-update-card .mm-cta{transition:none}}
+</style>
+<section id="movie-music-update-card" aria-label="影视音乐持续更新">
+  <div class="mm-inner">
+    <div class="mm-tag">🎬 影视 · 🎵 音乐</div>
+    <h2>影视音乐持续更新</h2>
+    <p class="mm-desc">影视与音乐内容持续整理更新，点击进入金山文档，查看最新分享内容。</p>
+    <a class="mm-cta" href="https://www.kdocs.cn/l/sm7p80gXCOm2" target="_blank" rel="noopener noreferrer">📖 打开更新清单 <span aria-hidden="true">↗</span></a>
+    <a class="mm-url" href="https://www.kdocs.cn/l/sm7p80gXCOm2" target="_blank" rel="noopener noreferrer">https://www.kdocs.cn/l/sm7p80gXCOm2</a>
+    <p class="mm-foot">金山文档 · WPS 云文档在线查看</p>
+  </div>
+</section>
+
+
 
 
 <!-- 新增：主播推荐APP卡片；独立样式，仅影响本卡片 -->
