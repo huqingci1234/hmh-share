@@ -322,7 +322,99 @@ fetch("./notice.md")
   </div>
 </section>
 
-        <!-- 影视音乐持续更新：独立入口卡片 -->
+        
+<!-- GitHub 中文化与下载工具：独立展示模块，仅作用于本卡片 -->
+<style id="github-tools-showcase-style">
+#github-tools-showcase{
+  position:relative;isolation:isolate;overflow:hidden;
+  margin:0 auto 28px;padding:4px;border-radius:22px;
+  background:conic-gradient(from 0deg,#22d3ee,#3b82f6,#8b5cf6,#ec4899,#22d3ee);
+  box-shadow:0 10px 28px rgba(59,130,246,.18);
+}
+#github-tools-showcase .gts-inner{
+  position:relative;overflow:hidden;border-radius:19px;
+  padding:clamp(20px,4vw,30px);
+  background:
+    radial-gradient(circle at 8% 8%,rgba(125,211,252,.42),transparent 36%),
+    radial-gradient(circle at 95% 95%,rgba(196,181,253,.30),transparent 38%),
+    linear-gradient(135deg,#f0f9ff 0%,#fff 52%,#f5f3ff 100%);
+}
+#github-tools-showcase .gts-inner:before{
+  content:"";position:absolute;inset:-65% auto -65% -40%;width:30%;
+  transform:rotate(18deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.62),transparent);
+  pointer-events:none;animation:gtsSheen 7s ease-in-out infinite;
+}
+#github-tools-showcase .gts-content{position:relative;z-index:1}
+#github-tools-showcase .gts-kicker{
+  display:inline-flex;align-items:center;padding:7px 13px;border-radius:999px;
+  color:#075985;background:linear-gradient(100deg,#cffafe,#dbeafe,#ede9fe);
+  border:1px solid rgba(59,130,246,.18);font-size:13px;font-weight:850;
+}
+#github-tools-showcase h2{
+  margin:13px 0 8px;color:#173b68;font-size:clamp(23px,4.6vw,32px);
+  line-height:1.35;font-weight:900;letter-spacing:.2px;
+}
+#github-tools-showcase .gts-desc{
+  margin:0 0 16px;color:#526b8b;font-size:14px;line-height:1.85;
+}
+#github-tools-showcase .gts-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+#github-tools-showcase .gts-tags span{
+  display:inline-flex;padding:7px 12px;border-radius:999px;
+  color:#24517e;background:rgba(255,255,255,.88);
+  border:1px solid #cfe4fa;font-size:12px;font-weight:750;
+  box-shadow:0 3px 10px rgba(59,130,246,.07);
+}
+#github-tools-showcase .gts-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#github-tools-showcase .gts-link{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:12px 14px;border-radius:13px;
+  color:#fff!important;text-decoration:none!important;text-align:center;
+  font-size:14px;font-weight:850;line-height:1.5;
+  background:linear-gradient(105deg,#087fbd,#2563eb 58%,#7654d6);
+  box-shadow:0 6px 16px rgba(37,99,235,.16);
+  transition:filter .2s ease,transform .2s ease;
+}
+#github-tools-showcase .gts-link:nth-child(2){
+  background:linear-gradient(105deg,#0f9f9a,#1684c7 58%,#5b61d6);
+}
+#github-tools-showcase .gts-link:hover{filter:brightness(1.07);transform:translateY(-1px)}
+#github-tools-showcase .gts-foot{
+  margin:15px 0 0;padding-top:12px;border-top:1px solid rgba(100,145,190,.2);
+  color:#64748b;font-size:12px;line-height:1.7;text-align:center;
+}
+@keyframes gtsSheen{0%,12%{left:-45%;opacity:0}25%{opacity:.9}55%,100%{left:125%;opacity:0}}
+@media(max-width:560px){
+  #github-tools-showcase{border-radius:19px}
+  #github-tools-showcase .gts-inner{border-radius:16px;padding:20px 16px}
+  #github-tools-showcase .gts-links{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  #github-tools-showcase .gts-inner:before{animation:none}
+  #github-tools-showcase .gts-link{transition:none}
+}
+</style>
+<section id="github-tools-showcase" aria-label="GitHub 中文化与下载工具">
+  <div class="gts-inner">
+    <div class="gts-content">
+      <span class="gts-kicker">GITHUB TOOLKIT · 实用工具</span>
+      <h2>GitHub 中文化｜免翻译 · 下载加速 · Release 助手</h2>
+      <div class="gts-tags">
+        <span>网页中文汉化</span>
+        <span>GitHub 下载加速</span>
+        <span>Release 下载助手</span>
+      </div>
+      <p class="gts-desc">解决 GitHub 英文界面难懂、项目访问不便、文件下载不便等问题。</p>
+      <div class="gts-links">
+        <a class="gts-link" href="https://github.com/setube/github-chinese" target="_blank" rel="noopener noreferrer">网页中文汉化工具 ↗</a>
+        <a class="gts-link" href="https://github.com/ziyuanhuishequ/release-downloader" target="_blank" rel="noopener noreferrer">Release 下载助手 ↗</a>
+      </div>
+      <p class="gts-foot">本项目由 ChatGPT 与尤湖沿科技共同维护</p>
+    </div>
+  </div>
+</section>
+
+<!-- 影视音乐持续更新：独立入口卡片 -->
 <style id="movie-music-update-style">
 #movie-music-update-card{position:relative;isolation:isolate;overflow:hidden;margin:0 auto 28px;padding:4px;border-radius:22px;background:conic-gradient(from 0deg,#06b6d4,#3b82f6,#8b5cf6,#ec4899,#06b6d4);box-shadow:0 9px 26px rgba(59,130,246,.18);animation:mmCardFloat 6s ease-in-out infinite}
 #movie-music-update-card .mm-inner{position:relative;overflow:hidden;border-radius:19px;padding:clamp(19px,4vw,30px);background:radial-gradient(circle at 8% 8%,rgba(125,211,252,.48),transparent 36%),radial-gradient(circle at 95% 95%,rgba(196,181,253,.28),transparent 36%),linear-gradient(135deg,#effaff 0%,#fff 52%,#f5f0ff 100%)}
