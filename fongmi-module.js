@@ -51,14 +51,14 @@
 
   function insertModule() {
     const notice = document.getElementById("notice-content");
-    const anchor = notice && notice.closest(".bg-white");
-    if (!anchor || document.getElementById(MODULE_ID)) return null;
+    if (!notice || document.getElementById(MODULE_ID)) return null;
     const section = el("section");
     section.id = MODULE_ID;
     section.setAttribute("aria-label", "FongMi 最新版本下载");
     const inner = el("div", "fm-inner");
     section.appendChild(inner);
-    anchor.insertAdjacentElement("afterend", section);
+    // Keep the FongMi panel INSIDE the existing pinned announcement card.
+    notice.insertAdjacentElement("afterend", section);
     return inner;
   }
 
