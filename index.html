@@ -270,44 +270,6 @@
 
 
  
-/* 教程模块沿用环球资源站深空蓝星点背景，纸鹤轻柔往返飞行 */
-.tutorial-space-inner{
-  position:relative!important;isolation:isolate;overflow:hidden;
-  background:
-    radial-gradient(ellipse at 50% -25%,rgba(52,91,151,.34),transparent 58%),
-    radial-gradient(ellipse at 100% 100%,rgba(35,70,120,.22),transparent 48%),
-    linear-gradient(145deg,#071326 0%,#0a1830 48%,#0b1428 100%)!important;
-  color:#e8f1ff!important;
-}
-.tutorial-space-inner:before{
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.75;
-  background:
-    radial-gradient(circle at 16% 24%,rgba(112,164,230,.28) 0 1px,transparent 2px),
-    radial-gradient(circle at 72% 18%,rgba(205,224,255,.38) 0 1px,transparent 2px),
-    radial-gradient(circle at 42% 72%,rgba(139,180,238,.25) 0 1px,transparent 2px),
-    radial-gradient(circle at 88% 66%,rgba(190,213,255,.28) 0 1px,transparent 2px);
-  background-size:180px 180px,230px 230px,260px 260px,210px 210px;
-  animation:tutorialStarsDrift 30s linear infinite alternate;
-}
-@keyframes tutorialStarsDrift{to{background-position:90px 40px,-70px 55px,80px -65px,-60px 80px}}
-.tutorial-space-inner h2{position:relative;color:#f2f7ff!important;text-shadow:0 2px 18px rgba(103,157,226,.24)}
-.tutorial-space-inner .space-y-4 p{color:#e1edff!important}
-.tutorial-space-inner .space-y-4 a{color:#a9d4ff!important;font-weight:700!important}
-.tutorial-crane{
-  position:absolute;z-index:0;top:12px;right:8%;width:88px;height:62px;
-  opacity:.78;pointer-events:none;filter:drop-shadow(0 5px 12px rgba(106,174,255,.35));
-  animation:tutorialCraneFlight 13s ease-in-out infinite alternate;
-}
-.tutorial-crane svg{display:block;width:100%;height:100%}
-@keyframes tutorialCraneFlight{
-  0%{transform:translate3d(-90px,5px,0) rotate(-7deg) scale(.88)}
-  50%{transform:translate3d(5px,-12px,0) rotate(4deg) scale(1)}
-  100%{transform:translate3d(95px,7px,0) rotate(-5deg) scale(.9)}
-}
-.tutorial-space-inner>*:not(.tutorial-crane){position:relative;z-index:1}
-@media(max-width:600px){.tutorial-crane{width:66px;height:48px;top:10px;right:4%;opacity:.58}}
-@media(prefers-reduced-motion:reduce){.tutorial-space-inner:before,.tutorial-crane{animation:none!important}}
-
 /* 链接下方横线彻底取消，保留文字本身可点击 */
 .tutorial-glow-inner .space-y-4 a,
 .tutorial-glow-inner .space-y-4 a:hover,
@@ -395,6 +357,13 @@ fetch("./notice.md")
   <div class="yhy-rf-colorwash" aria-hidden="true"></div>
   <div class="yhy-rf-sweep" aria-hidden="true"></div>
   <div class="yhy-rf-content">
+    <div class="yhy-rf-paper-crane" aria-hidden="true">
+      <svg viewBox="0 0 120 82" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 38 L48 30 L35 8 L66 28 L111 12 L79 43 L107 61 L64 51 L42 75 L48 48 Z" fill="rgba(191,220,255,.16)" stroke="#b9dcff" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M48 30 L64 51 L79 43 M48 30 L42 75 M64 51 L111 12 M64 51 L107 61 M48 30 L8 38" fill="none" stroke="#e2f1ff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8 38 L1 32 L13 34" fill="none" stroke="#b9dcff" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
     <h2>尤湖沿 · 环球资源站</h2>
     
     <p class="yhy-rf-slogan">发现优质资源 · 关注最新动态 · 让分享更简单</p>
@@ -412,6 +381,30 @@ fetch("./notice.md")
     </div>
   </div>
 </section>
+<style id="yhy-paper-crane-style">
+
+/* 千纸鹤装饰仅属于环球资源站模块，左右往返飞行 */
+#yhy-resource-feature .yhy-rf-content{position:relative}
+#yhy-resource-feature .yhy-rf-paper-crane{
+  position:absolute;z-index:2;top:2px;right:7%;width:86px;height:60px;
+  opacity:.82;pointer-events:none;
+  filter:drop-shadow(0 5px 12px rgba(106,174,255,.4));
+  animation:yhyPaperCraneFlight 13s ease-in-out infinite alternate;
+}
+#yhy-resource-feature .yhy-rf-paper-crane svg{display:block;width:100%;height:100%}
+@keyframes yhyPaperCraneFlight{
+  0%{transform:translate3d(-100px,5px,0) rotate(-7deg) scale(.88)}
+  50%{transform:translate3d(0,-12px,0) rotate(4deg) scale(1)}
+  100%{transform:translate3d(100px,7px,0) rotate(-5deg) scale(.9)}
+}
+@media(max-width:600px){
+  #yhy-resource-feature .yhy-rf-paper-crane{width:64px;height:46px;right:3%;opacity:.62}
+}
+@media(prefers-reduced-motion:reduce){
+  #yhy-resource-feature .yhy-rf-paper-crane{animation:none!important}
+}
+
+</style>
 
         
 <!-- GitHub 中文化与下载工具：独立展示模块，仅作用于本卡片 -->
@@ -534,14 +527,8 @@ fetch("./notice.md")
 
 <!-- 影视仓和可视配置教程 彩虹标题 + 金山文档卡片 -->
 <div class="tutorial-glow-shell mb-8">
-<div class="tutorial-glow-inner tutorial-space-inner bg-white rounded-xl p-6 card-shadow">
-<div class="tutorial-crane" aria-hidden="true">
-<svg viewBox="0 0 120 82" xmlns="http://www.w3.org/2000/svg">
-<path d="M8 38 L48 30 L35 8 L66 28 L111 12 L79 43 L107 61 L64 51 L42 75 L48 48 Z" fill="rgba(191,220,255,.16)" stroke="#b9dcff" stroke-width="1.8" stroke-linejoin="round"/>
-<path d="M48 30 L64 51 L79 43 M48 30 L42 75 M64 51 L111 12 M64 51 L107 61 M48 30 L8 38" fill="none" stroke="#e2f1ff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M8 38 L1 32 L13 34" fill="none" stroke="#b9dcff" stroke-width="1.5" stroke-linecap="round"/>
-</svg>
-</div>
+<div class="tutorial-glow-inner bg-white rounded-xl p-6 card-shadow">
+
 <h2 class="text-xl font-semibold border-l-4 border-blue-500 pl-[12px]">
 
 
