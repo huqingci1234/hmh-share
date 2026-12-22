@@ -379,8 +379,8 @@ fetch("./notice.md")
 .tutorial-glow-inner{position:relative;overflow:hidden;background:#fff!important;color:inherit!important}
 .tutorial-glow-inner:before{content:none!important}
 .tutorial-orbit{
-  position:absolute;z-index:2;top:16px;right:7%;width:82px;height:54px;
-  pointer-events:none;animation:tutorialOrbitFloat 5s ease-in-out infinite;
+  position:absolute;z-index:2;left:5%;top:14%;width:82px;height:54px;
+  pointer-events:none;animation:tutorialOrbitAcross 14s ease-in-out infinite;
 }
 .tutorial-orbit-ring{
   position:absolute;left:12px;top:12px;width:54px;height:27px;
@@ -398,10 +398,23 @@ fetch("./notice.md")
   background:linear-gradient(135deg,#9bc5ff,#668be4);
   box-shadow:0 0 10px rgba(102,153,232,.5);
 }
-@keyframes tutorialOrbitFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes tutorialOrbitAcross{
+  0%,100%{left:5%;top:14%}
+  25%{left:72%;top:30%}
+  50%{left:38%;top:68%}
+  75%{left:78%;top:12%}
+}
 @keyframes tutorialOrbitTwinkle{0%,100%{opacity:.72;transform:scale(.9) rotate(0)}50%{opacity:1;transform:scale(1.12) rotate(18deg)}}
 .tutorial-glow-inner>*:not(.tutorial-orbit){position:relative;z-index:1}
-@media(max-width:600px){.tutorial-orbit{width:60px;height:42px;top:12px;right:3%;transform:scale(.82);transform-origin:top right}}
+@media(max-width:600px){
+  .tutorial-orbit{width:60px;height:42px;left:4%;top:12%;transform:scale(.82);transform-origin:top left}
+  @keyframes tutorialOrbitAcross{
+    0%,100%{left:4%;top:12%}
+    25%{left:68%;top:32%}
+    50%{left:34%;top:72%}
+    75%{left:72%;top:10%}
+  }
+}
 @media(prefers-reduced-motion:reduce){.tutorial-orbit,.tutorial-orbit-star{animation:none!important}}
 /* 最终统一取消教程区域所有链接横线、底线和装饰条 */
 .tutorial-glow-inner a,
