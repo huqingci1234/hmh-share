@@ -403,6 +403,24 @@ fetch("./notice.md")
 .tutorial-glow-inner>*:not(.tutorial-orbit){position:relative;z-index:1}
 @media(max-width:600px){.tutorial-orbit{width:60px;height:42px;top:12px;right:3%;transform:scale(.82);transform-origin:top right}}
 @media(prefers-reduced-motion:reduce){.tutorial-orbit,.tutorial-orbit-star{animation:none!important}}
+/* 最终统一取消教程区域所有链接横线、底线和装饰条 */
+.tutorial-glow-inner a,
+.tutorial-glow-inner a:hover,
+.tutorial-glow-inner a:focus,
+.tutorial-glow-inner a:active,
+.tutorial-glow-inner a:visited{
+  text-decoration:none!important;
+  text-decoration-line:none!important;
+  border:0!important;
+  border-bottom:0!important;
+  box-shadow:none!important;
+  background-image:none!important;
+}
+.tutorial-glow-inner a:after,
+.tutorial-glow-inner a:before{
+  content:none!important;
+  display:none!important;
+}
 </style>
 
         
