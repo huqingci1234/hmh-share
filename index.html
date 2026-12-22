@@ -268,6 +268,18 @@
 @media(prefers-reduced-motion:reduce){.tutorial-glow-shell::before{animation:none}}
 
 
+
+/* 链接下方横线彻底取消，保留文字本身可点击 */
+.tutorial-glow-inner .space-y-4 a,
+.tutorial-glow-inner .space-y-4 a:hover,
+.tutorial-glow-inner .space-y-4 a:focus,
+.tutorial-glow-inner .space-y-4 a:active{
+  text-decoration:none!important;
+  border:0!important;
+  border-bottom:0!important;
+  box-shadow:none!important;
+  background-image:none!important;
+}
 /* 教程模块内部改为纯文字排版：只保留最外层跑马灯边框 */
 .tutorial-glow-inner .space-y-4>div{
   padding:8px 2px!important;
