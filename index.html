@@ -267,6 +267,29 @@
 @keyframes tutorialGlowSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.tutorial-glow-shell::before{animation:none}}
 
+
+/* 教程模块内部改为纯文字排版：只保留最外层跑马灯边框 */
+.tutorial-glow-inner .space-y-4>div{
+  padding:8px 2px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.tutorial-glow-inner .space-y-4 p{
+  margin:0 0 5px!important;
+}
+.tutorial-glow-inner .space-y-4 a{
+  display:inline!important;
+  width:auto!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  text-decoration:underline!important;
+  text-underline-offset:4px;
+}
 /* 教程与网盘模块：加大字号、留白和链接点击区域 */
 .tutorial-glow-inner{padding:28px!important}
 .tutorial-glow-inner h2{font-size:24px!important;line-height:1.6!important;margin-bottom:18px!important}
