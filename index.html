@@ -374,44 +374,35 @@ fetch("./notice.md")
     </div>
   </div>
 </section>
-<style id="tutorial-paper-crane-style">
-/* 影视仓教程模块采用环球资源站深空蓝星点氛围，千纸鹤在模块内往返飞行 */
-.tutorial-glow-inner{
-  position:relative!important;isolation:isolate;overflow:hidden;
-  background:
-    radial-gradient(ellipse at 50% -25%,rgba(52,91,151,.34),transparent 58%),
-    radial-gradient(ellipse at 100% 100%,rgba(35,70,120,.22),transparent 48%),
-    linear-gradient(145deg,#071326 0%,#0a1830 48%,#0b1428 100%)!important;
-  color:#e8f1ff!important;
+<style id="tutorial-orbit-style">
+/* 仅为影视仓教程区增加轻量星轨装饰；保留原有白色背景与原文字颜色 */
+.tutorial-glow-inner{position:relative;overflow:hidden}
+.tutorial-glow-inner:before{content:none!important}
+.tutorial-orbit{
+  position:absolute;z-index:2;top:16px;right:7%;width:82px;height:54px;
+  pointer-events:none;animation:tutorialOrbitFloat 5s ease-in-out infinite;
 }
-.tutorial-glow-inner:before{
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.75;
-  background:
-    radial-gradient(circle at 16% 24%,rgba(112,164,230,.28) 0 1px,transparent 2px),
-    radial-gradient(circle at 72% 18%,rgba(205,224,255,.38) 0 1px,transparent 2px),
-    radial-gradient(circle at 42% 72%,rgba(139,180,238,.25) 0 1px,transparent 2px),
-    radial-gradient(circle at 88% 66%,rgba(190,213,255,.28) 0 1px,transparent 2px);
-  background-size:180px 180px,230px 230px,260px 260px,210px 210px;
-  animation:tutorialStarsDrift 30s linear infinite alternate;
+.tutorial-orbit-ring{
+  position:absolute;left:12px;top:12px;width:54px;height:27px;
+  border:1.5px solid rgba(99,150,235,.58);border-radius:50%;
+  transform:rotate(-24deg);
+  box-shadow:0 0 9px rgba(99,150,235,.16);
 }
-@keyframes tutorialStarsDrift{to{background-position:90px 40px,-70px 55px,80px -65px,-60px 80px}}
-.tutorial-glow-inner h2{position:relative;color:#f2f7ff!important;text-shadow:0 2px 18px rgba(103,157,226,.24)}
-.tutorial-glow-inner .space-y-4 p{color:#e1edff!important}
-.tutorial-glow-inner .space-y-4 a{color:#a9d4ff!important;font-weight:700!important}
-.tutorial-paper-crane{
-  position:absolute;z-index:2;top:12px;right:8%;width:86px;height:60px;
-  opacity:.82;pointer-events:none;filter:drop-shadow(0 5px 12px rgba(106,174,255,.4));
-  animation:tutorialPaperCraneFlight 13s ease-in-out infinite alternate;
+.tutorial-orbit-star{
+  position:absolute;left:31px;top:0;color:#6699e8;font-size:25px;
+  line-height:1;text-shadow:0 0 10px rgba(102,153,232,.38);
+  animation:tutorialOrbitTwinkle 2.8s ease-in-out infinite;
 }
-.tutorial-paper-crane svg{display:block;width:100%;height:100%}
-@keyframes tutorialPaperCraneFlight{
-  0%{transform:translate3d(-100px,5px,0) rotate(-7deg) scale(.88)}
-  50%{transform:translate3d(0,-12px,0) rotate(4deg) scale(1)}
-  100%{transform:translate3d(100px,7px,0) rotate(-5deg) scale(.9)}
+.tutorial-orbit-dot{
+  position:absolute;left:60px;top:29px;width:9px;height:9px;border-radius:50%;
+  background:linear-gradient(135deg,#9bc5ff,#668be4);
+  box-shadow:0 0 10px rgba(102,153,232,.5);
 }
-.tutorial-glow-inner>*:not(.tutorial-paper-crane){position:relative;z-index:1}
-@media(max-width:600px){.tutorial-paper-crane{width:64px;height:46px;top:10px;right:4%;opacity:.62}}
-@media(prefers-reduced-motion:reduce){.tutorial-glow-inner:before,.tutorial-paper-crane{animation:none!important}}
+@keyframes tutorialOrbitFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes tutorialOrbitTwinkle{0%,100%{opacity:.72;transform:scale(.9) rotate(0)}50%{opacity:1;transform:scale(1.12) rotate(18deg)}}
+.tutorial-glow-inner>*:not(.tutorial-orbit){position:relative;z-index:1}
+@media(max-width:600px){.tutorial-orbit{width:60px;height:42px;top:12px;right:3%;transform:scale(.82);transform-origin:top right}}
+@media(prefers-reduced-motion:reduce){.tutorial-orbit,.tutorial-orbit-star{animation:none!important}}
 </style>
 
         
@@ -536,12 +527,10 @@ fetch("./notice.md")
 <!-- 影视仓和可视配置教程 彩虹标题 + 金山文档卡片 -->
 <div class="tutorial-glow-shell mb-8">
 <div class="tutorial-glow-inner bg-white rounded-xl p-6 card-shadow">
-<div class="tutorial-paper-crane" aria-hidden="true">
-  <svg viewBox="0 0 120 82" xmlns="http://www.w3.org/2000/svg">
-    <path d="M8 38 L48 30 L35 8 L66 28 L111 12 L79 43 L107 61 L64 51 L42 75 L48 48 Z" fill="rgba(191,220,255,.16)" stroke="#b9dcff" stroke-width="1.8" stroke-linejoin="round"/>
-    <path d="M48 30 L64 51 L79 43 M48 30 L42 75 M64 51 L111 12 M64 51 L107 61 M48 30 L8 38" fill="none" stroke="#e2f1ff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M8 38 L1 32 L13 34" fill="none" stroke="#b9dcff" stroke-width="1.5" stroke-linecap="round"/>
-  </svg>
+<div class="tutorial-orbit" aria-hidden="true">
+  <span class="tutorial-orbit-star">✦</span>
+  <span class="tutorial-orbit-dot"></span>
+  <span class="tutorial-orbit-ring"></span>
 </div>
 
 <h2 class="text-xl font-semibold border-l-4 border-blue-500 pl-[12px]">
