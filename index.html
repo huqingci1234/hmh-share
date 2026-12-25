@@ -388,8 +388,8 @@ fetch("./notice.md")
     <h2>尤湖沿科技影视APP</h2>
     <div class="yhy-app-footer">尤湖沿科技（香港）事业部与尤湖沿科技（希腊）事业部<br>共同开发与维护</div>
     <div class="yhy-app-brands">
-      <div class="yhy-app-brand"><span class="yhy-app-logo yhy-app-uc">UC</span><span><b>UC网盘</b><small>所有资源</small></span></div>
-      <div class="yhy-app-brand"><span class="yhy-app-logo yhy-app-quark">夸克</span><span><b>夸克网盘</b><small>所有资源</small></span></div>
+      <div class="yhy-app-brand"><span><b>UC网盘</b><small>所有资源</small></span></div>
+      <div class="yhy-app-brand"><span><b>夸克网盘</b><small>所有资源</small></span></div>
     </div>
     <h3 class="yhy-app-heading">网盘下载入口</h3>
     <div class="yhy-app-links">
@@ -790,6 +790,18 @@ fetch("./notice.md")
     animation:none!important;
     background-position:50% 50%!important;
   }
+}
+/* 用户要求：移除网盘品牌图标，只保留文字；事业部落款不再加框或分隔线 */
+#yhy-movie-app-download .yhy-app-brand{justify-content:flex-start!important;padding:11px 12px!important}
+#yhy-movie-app-download .yhy-app-logo{display:none!important}
+#yhy-movie-app-download .yhy-app-footer{
+  margin:10px 0 0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:none!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
 }
 </style>
 
