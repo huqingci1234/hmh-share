@@ -746,6 +746,53 @@ fetch("./notice.md")
 }
 </style>
 
+<style id="yhy-app-text-chroma">
+/* APP重点文字采用高对比彩色渐变，约3秒循环；仅影响APP模块文字 */
+#yhy-movie-app-download h2,
+#yhy-movie-app-download .yhy-app-footer,
+#yhy-movie-app-download .yhy-app-brand b,
+#yhy-movie-app-download .yhy-app-heading,
+#yhy-movie-app-download .yhy-app-link-copy b,
+#yhy-movie-app-download .yhy-app-update-copy b,
+#yhy-movie-app-download .yhy-app-qq-label,
+#yhy-movie-app-download .yhy-app-qq b{
+  background-image:linear-gradient(100deg,#145b9f 0%,#5142bd 22%,#087f83 45%,#a52c78 68%,#145b9f 100%)!important;
+  background-size:240% 100%!important;
+  background-position:0% 50%;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+  color:#174f83!important;
+  animation:yhyAppTextChroma 3s ease-in-out infinite!important;
+}
+#yhy-movie-app-download .yhy-app-footer{
+  border-color:#dcecff!important;
+}
+#yhy-movie-app-download .yhy-app-link-copy small,
+#yhy-movie-app-download .yhy-app-brand small,
+#yhy-movie-app-download .yhy-app-update-copy small{
+  color:#526f8b!important;
+}
+@keyframes yhyAppTextChroma{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+@media(prefers-reduced-motion:reduce){
+  #yhy-movie-app-download h2,
+  #yhy-movie-app-download .yhy-app-footer,
+  #yhy-movie-app-download .yhy-app-brand b,
+  #yhy-movie-app-download .yhy-app-heading,
+  #yhy-movie-app-download .yhy-app-link-copy b,
+  #yhy-movie-app-download .yhy-app-update-copy b,
+  #yhy-movie-app-download .yhy-app-qq-label,
+  #yhy-movie-app-download .yhy-app-qq b{
+    animation:none!important;
+    background-position:50% 50%!important;
+  }
+}
+</style>
+
 <!-- 尤湖沿环球资源站：独立大模块，样式仅作用于本模块 -->
 <section id="yhy-resource-feature" aria-label="尤湖沿·环球资源站">
   <div class="yhy-rf-colorwash" aria-hidden="true"></div>
