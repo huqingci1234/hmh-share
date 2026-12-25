@@ -355,7 +355,9 @@ fetch("./notice.md")
 
 <!-- 尤湖沿科技影视APP下载模块：新增于环球资源站上方 -->
 <section id="yhy-movie-app-download" aria-label="尤湖沿科技影视APP下载">
+  <div class="yhy-app-colorwash" aria-hidden="true"></div><div class="yhy-app-sweep" aria-hidden="true"></div>
   <div class="yhy-app-inner">
+    <div class="yhy-app-eyebrow"><span class="yhy-app-live-dot"></span> OFFICIAL APP · DOWNLOAD CENTER</div>
     <h2>尤湖沿科技影视APP</h2>
     <p class="yhy-app-subtitle">专属影视应用 · 网盘下载 · 资源分享</p>
     <div class="yhy-app-brands">
@@ -381,46 +383,58 @@ fetch("./notice.md")
   </div>
 </section>
 <style id="yhy-movie-app-download-style">
-#yhy-movie-app-download{position:relative;box-sizing:border-box;display:block;width:min(100%,360px);max-width:360px;margin:20px auto 28px;padding:3px;border-radius:19px;background:linear-gradient(110deg,#20c7eb,#6478f5,#b56be8,#20c7eb);background-size:260% 100%;animation:yhyAppBorderFlow 9s linear infinite;box-shadow:0 6px 22px rgba(80,125,210,.13)}
+/* 影视APP下载模块：参照环球资源站的层次、流动光效与动态边缘，所有样式严格限定在本模块 */
+#yhy-movie-app-download{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;display:block;width:min(100%,360px);max-width:360px;margin:20px auto 28px;padding:3px;border:1px solid rgba(255,255,255,.92);border-radius:24px;background:linear-gradient(125deg,#e8f8ff 0%,#fff0f8 48%,#eafff4 100%);box-shadow:0 12px 34px rgba(49,111,151,.17)}
 #yhy-movie-app-download *{box-sizing:border-box}
-#yhy-movie-app-download .yhy-app-inner{background:#fff;border-radius:16px;padding:22px 17px 16px;color:#26364b}
-#yhy-movie-app-download h2{margin:0;text-align:left;color:#203653;font-size:clamp(21px,3vw,26px);font-weight:800;letter-spacing:.2px}
-#yhy-movie-app-download .yhy-app-subtitle{text-align:left;color:#8793a3;font-size:13px;margin:7px 0 19px}
-#yhy-movie-app-download .yhy-app-brands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-#yhy-movie-app-download .yhy-app-brand{display:flex;align-items:center;gap:10px;padding:12px 10px;border:1px solid #e8edf3;border-radius:12px;background:#fbfdff}
-#yhy-movie-app-download .yhy-app-logo{width:42px;height:42px;display:grid;place-items:center;flex:none;border-radius:12px;color:#fff;font-size:18px;font-weight:900;letter-spacing:-1px}
-#yhy-movie-app-download .yhy-app-uc{background:linear-gradient(145deg,#ffad52,#ed7024);box-shadow:0 3px 9px #ed8b3430}
-#yhy-movie-app-download .yhy-app-quark{background:linear-gradient(145deg,#36b5ff,#2368e9);font-size:23px;box-shadow:0 3px 9px #2478e82b}
-#yhy-movie-app-download .yhy-app-brand b{display:block;font-size:15px;color:#293d59}
-#yhy-movie-app-download .yhy-app-brand small{display:block;margin-top:3px;font-size:11px;color:#8a96a6}
-#yhy-movie-app-download .yhy-app-heading{display:flex;align-items:center;gap:10px;margin:20px 0 10px;color:#334967;font-size:15px;font-weight:750}
-#yhy-movie-app-download .yhy-app-heading:after{content:"";height:1px;flex:1;background:#e6ebf2}
+#yhy-movie-app-download:before{content:"";position:absolute;z-index:-1;inset:-45%;border-radius:inherit;background:conic-gradient(from 0deg,transparent 0 12%,rgba(53,190,255,.95) 17%,rgba(139,112,255,.9) 28%,rgba(255,116,190,.92) 39%,transparent 48% 62%,rgba(66,225,177,.9) 72%,transparent 82% 100%);filter:blur(13px);opacity:.78;animation:yhyAppHaloRotate 8s linear infinite}
+#yhy-movie-app-download:after{content:"";position:absolute;z-index:-2;inset:-35%;pointer-events:none;background:radial-gradient(ellipse at 18% 25%,rgba(73,196,255,.42),transparent 36%),radial-gradient(ellipse at 82% 28%,rgba(255,132,190,.34),transparent 35%),radial-gradient(ellipse at 52% 85%,rgba(73,218,165,.36),transparent 38%),radial-gradient(ellipse at 50% 50%,rgba(157,143,255,.25),transparent 43%);animation:yhyAppColorDrift 7s ease-in-out infinite alternate}
+#yhy-movie-app-download .yhy-app-colorwash{position:absolute;z-index:-1;inset:-35%;pointer-events:none;background:radial-gradient(ellipse at 18% 25%,rgba(73,196,255,.30),transparent 36%),radial-gradient(ellipse at 82% 28%,rgba(255,132,190,.27),transparent 35%),radial-gradient(ellipse at 52% 85%,rgba(73,218,165,.29),transparent 38%),radial-gradient(ellipse at 50% 50%,rgba(157,143,255,.2),transparent 43%);animation:yhyAppColorDrift 7s ease-in-out infinite alternate}
+#yhy-movie-app-download .yhy-app-sweep{position:absolute;z-index:0;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 28%,rgba(255,255,255,.05) 40%,rgba(255,255,255,.48) 50%,rgba(255,255,255,.07) 60%,transparent 73%);background-size:220% 100%;animation:yhyAppSweep 7s ease-in-out infinite}
+#yhy-movie-app-download .yhy-app-inner{position:relative;z-index:1;background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(250,253,255,.95) 58%,rgba(255,250,253,.97));border:1px solid rgba(255,255,255,.9);border-radius:20px;padding:21px 15px 16px;color:#26364b;box-shadow:inset 0 1px 0 rgba(255,255,255,.95)}
+#yhy-movie-app-download .yhy-app-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid rgba(65,132,171,.22);border-radius:999px;background:rgba(255,255,255,.9);color:#34769b;font-size:9px;font-weight:850;letter-spacing:1.15px;box-shadow:0 4px 13px rgba(59,127,167,.07)}
+#yhy-movie-app-download .yhy-app-live-dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#24bf8c;box-shadow:0 0 0 4px rgba(36,191,140,.14),0 0 12px rgba(36,191,140,.45);animation:yhyAppDotPulse 2s ease-in-out infinite}
+#yhy-movie-app-download h2{margin:17px 0 7px;text-align:left;color:#173d5b;font-size:clamp(23px,4vw,29px);font-weight:900;line-height:1.28;letter-spacing:.2px;text-shadow:0 2px 0 rgba(255,255,255,.95),0 5px 16px rgba(255,255,255,.45)}
+#yhy-movie-app-download .yhy-app-subtitle{text-align:left;color:#467c9d;font-size:13px;font-weight:650;letter-spacing:.4px;margin:0 0 18px}
+#yhy-movie-app-download .yhy-app-brands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#yhy-movie-app-download .yhy-app-brand{display:flex;align-items:center;gap:9px;padding:11px 9px;border:1px solid rgba(71,145,185,.2);border-radius:13px;background:linear-gradient(125deg,rgba(255,255,255,.96),rgba(236,249,255,.9) 58%,rgba(255,244,250,.9));box-shadow:0 5px 15px rgba(59,127,167,.07);transition:transform .2s,box-shadow .2s}
+#yhy-movie-app-download .yhy-app-brand:hover{transform:translateY(-3px);box-shadow:0 9px 19px rgba(59,127,167,.14)}
+#yhy-movie-app-download .yhy-app-logo{width:40px;height:40px;display:grid;place-items:center;flex:none;border-radius:12px;color:#fff;font-size:17px;font-weight:950;letter-spacing:-1px;box-shadow:0 5px 12px rgba(60,110,160,.16)}
+#yhy-movie-app-download .yhy-app-uc{background:linear-gradient(145deg,#ffbd69,#ed7024)}
+#yhy-movie-app-download .yhy-app-quark{background:linear-gradient(145deg,#43c5ff,#2368e9);font-size:22px}
+#yhy-movie-app-download .yhy-app-brand b{display:block;font-size:14px;color:#293d59}
+#yhy-movie-app-download .yhy-app-brand small{display:block;margin-top:3px;font-size:10px;color:#71869b}
+#yhy-movie-app-download .yhy-app-heading{display:flex;align-items:center;gap:10px;margin:19px 0 10px;color:#285b7b;font-size:14px;font-weight:850}
+#yhy-movie-app-download .yhy-app-heading:before{content:"";width:4px;height:16px;border-radius:4px;background:linear-gradient(180deg,#35b9ed,#8d83ed,#ee8ec1)}
+#yhy-movie-app-download .yhy-app-heading:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(83,158,194,.35),rgba(83,158,194,0))}
 #yhy-movie-app-download .yhy-app-links{display:grid;gap:8px}
-#yhy-movie-app-download .yhy-app-links>a{display:flex;align-items:center;gap:11px;min-width:0;padding:11px 12px;border:1px solid #e8edf3;border-radius:11px;background:#fff;color:#2d4059;text-decoration:none;transition:transform .18s,border-color .18s,box-shadow .18s}
-#yhy-movie-app-download .yhy-app-links>a:hover{transform:translateY(-2px);border-color:#cbdcf0;box-shadow:0 5px 14px rgba(70,105,150,.09)}
-#yhy-movie-app-download .yhy-app-mini{width:37px;height:37px;display:grid;place-items:center;flex:none;border-radius:10px;color:#fff;font-size:12px;font-weight:900}
-#yhy-movie-app-download .yhy-app-uc-mini{background:linear-gradient(140deg,#ffad54,#ef7626)}
-#yhy-movie-app-download .yhy-app-q-mini{background:linear-gradient(140deg,#42b9ff,#2369e9);font-size:18px}
+#yhy-movie-app-download .yhy-app-links>a{position:relative;display:flex;align-items:center;gap:10px;min-width:0;padding:10px 11px;border:1px solid rgba(71,145,185,.2);border-radius:12px;background:linear-gradient(105deg,rgba(255,255,255,.98),rgba(239,249,255,.92) 58%,rgba(255,247,251,.94));color:#2d4059;text-decoration:none;box-shadow:0 4px 13px rgba(49,111,151,.06);transition:transform .2s,border-color .2s,box-shadow .2s}
+#yhy-movie-app-download .yhy-app-links>a:hover{transform:translateY(-2px);border-color:rgba(74,160,205,.48);box-shadow:0 8px 19px rgba(70,105,150,.13)}
+#yhy-movie-app-download .yhy-app-mini{width:36px;height:36px;display:grid;place-items:center;flex:none;border-radius:11px;color:#fff;font-size:11px;font-weight:950;box-shadow:0 4px 10px rgba(60,110,160,.15)}
+#yhy-movie-app-download .yhy-app-uc-mini{background:linear-gradient(140deg,#ffbd69,#ef7626)}
+#yhy-movie-app-download .yhy-app-q-mini{background:linear-gradient(140deg,#42c2ff,#2369e9);font-size:17px}
 #yhy-movie-app-download .yhy-app-link-copy{flex:1;min-width:0}
-#yhy-movie-app-download .yhy-app-link-copy b{display:block;font-size:14px;font-weight:700}
-#yhy-movie-app-download .yhy-app-link-copy small{display:block;margin-top:3px;color:#8b98a9;font-size:11px}
-#yhy-movie-app-download .yhy-app-arrow{color:#8b9bb0;font-size:21px}
-#yhy-movie-app-download .yhy-app-update{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px;border:1px solid #dce7f5;border-radius:11px;background:#f7faff;color:#2b4263;text-decoration:none;transition:background .2s}
-#yhy-movie-app-download .yhy-app-update:hover{background:#eef5ff}
-#yhy-movie-app-download .yhy-app-update-icon{width:37px;height:37px;display:grid;place-items:center;flex:none;border-radius:10px;background:#e8f0ff;color:#3276d5;font-size:20px}
+#yhy-movie-app-download .yhy-app-link-copy b{display:block;font-size:13px;font-weight:800;color:#244662}
+#yhy-movie-app-download .yhy-app-link-copy small{display:block;margin-top:3px;color:#7b91a5;font-size:10px}
+#yhy-movie-app-download .yhy-app-arrow{color:#6c9bb7;font-size:22px;line-height:1}
+#yhy-movie-app-download .yhy-app-update{display:flex;align-items:center;gap:11px;margin-top:13px;padding:11px;border:1px solid rgba(74,143,199,.28);border-radius:12px;background:linear-gradient(105deg,#e8f7ff,#edf4ff 52%,#fff0f7);color:#2b4263;text-decoration:none;box-shadow:0 5px 15px rgba(70,120,170,.08);transition:transform .2s,box-shadow .2s}
+#yhy-movie-app-download .yhy-app-update:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(70,120,170,.14)}
+#yhy-movie-app-download .yhy-app-update-icon{width:36px;height:36px;display:grid;place-items:center;flex:none;border-radius:11px;background:linear-gradient(145deg,#dceeff,#e9e7ff);color:#3276d5;font-size:20px}
 #yhy-movie-app-download .yhy-app-update-copy{flex:1}
-#yhy-movie-app-download .yhy-app-update-copy b{font-size:14px}
-#yhy-movie-app-download .yhy-app-update-copy small{display:block;margin-top:3px;color:#8795a7;font-size:11px}
-#yhy-movie-app-download .yhy-app-qq-label{text-align:center;margin:13px 0 8px;color:#8996a7;font-size:12px}
-#yhy-movie-app-download .yhy-app-qqs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-#yhy-movie-app-download .yhy-app-qq{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;padding:10px 7px;border:1px solid #e8edf3;border-radius:10px;background:#fbfcfe}
-#yhy-movie-app-download .yhy-app-qq-icon{display:grid;place-items:center;width:27px;height:27px;flex:none;border-radius:50%;background:#eaf2ff;color:#2875d8;font-size:9px;font-weight:800}
-#yhy-movie-app-download .yhy-app-qq b{font-size:12px;color:#40536d;white-space:nowrap}
-#yhy-movie-app-download .yhy-app-footer{margin-top:14px;padding-top:12px;border-top:1px solid #edf0f5;text-align:center;color:#77869a;font-size:12px;line-height:1.8}
-@keyframes yhyAppBorderFlow{to{background-position:260% 0}}
-@media(max-width:767px){#yhy-movie-app-download{width:100%;max-width:360px;margin:18px 0 22px}#yhy-movie-app-download .yhy-app-inner{padding:19px 12px 14px}}
-@media(max-width:350px){#yhy-movie-app-download .yhy-app-qq{gap:5px;padding:8px 4px}#yhy-movie-app-download .yhy-app-qq b{font-size:11px}}
-@media(prefers-reduced-motion:reduce){#yhy-movie-app-download{animation:none}}
+#yhy-movie-app-download .yhy-app-update-copy b{font-size:13px;font-weight:850}
+#yhy-movie-app-download .yhy-app-update-copy small{display:block;margin-top:3px;color:#718ba2;font-size:10px}
+#yhy-movie-app-download .yhy-app-qq-label{text-align:left;margin:14px 0 8px;color:#4e7d99;font-size:12px;font-weight:800;letter-spacing:.5px}
+#yhy-movie-app-download .yhy-app-qqs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#yhy-movie-app-download .yhy-app-qq{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;padding:9px 5px;border:1px solid rgba(71,145,185,.2);border-radius:11px;background:rgba(255,255,255,.82);box-shadow:0 4px 12px rgba(49,111,151,.05)}
+#yhy-movie-app-download .yhy-app-qq-icon{display:grid;place-items:center;width:25px;height:25px;flex:none;border-radius:50%;background:linear-gradient(145deg,#e4f3ff,#e9e8ff);color:#2875d8;font-size:8px;font-weight:900}
+#yhy-movie-app-download .yhy-app-qq b{font-size:11px;color:#405d78;white-space:nowrap}
+#yhy-movie-app-download .yhy-app-footer{margin-top:14px;padding-top:12px;border-top:1px solid rgba(71,145,185,.18);text-align:center;color:#5e7f97;font-size:11px;font-weight:650;line-height:1.8;text-shadow:0 1px 0 rgba(255,255,255,.95)}
+@keyframes yhyAppHaloRotate{to{transform:rotate(360deg)}}
+@keyframes yhyAppColorDrift{0%{transform:translate3d(-1%,0,0) scale(1)}50%{transform:translate3d(2%,2%,0) scale(1.06)}100%{transform:translate3d(-1%,-2%,0) scale(1.03)}}
+@keyframes yhyAppSweep{0%{background-position:120% 0}100%{background-position:-120% 0}}
+@keyframes yhyAppDotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.65;transform:scale(.82)}}
+@media(max-width:767px){#yhy-movie-app-download{width:100%;max-width:360px;margin:18px 0 22px}#yhy-movie-app-download .yhy-app-inner{padding:19px 12px 14px}#yhy-movie-app-download .yhy-app-eyebrow{font-size:8px;letter-spacing:.9px}}
+@media(max-width:350px){#yhy-movie-app-download .yhy-app-qq{gap:4px;padding:8px 3px}#yhy-movie-app-download .yhy-app-qq b{font-size:10px}#yhy-movie-app-download .yhy-app-brand{gap:6px;padding:9px 6px}}
+@media(prefers-reduced-motion:reduce){#yhy-movie-app-download:before,#yhy-movie-app-download:after,#yhy-movie-app-download .yhy-app-colorwash,#yhy-movie-app-download .yhy-app-sweep,#yhy-movie-app-download .yhy-app-live-dot{animation:none!important}}
 </style>
 
 <!-- 尤湖沿环球资源站：独立大模块，样式仅作用于本模块 -->
