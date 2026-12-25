@@ -546,6 +546,27 @@ fetch("./notice.md")
 
 </style>
 
+<style id="yhy-app-stability-spacing">
+/* 影视APP背景稳定处理：保留原有渐变外观，停止造成闪烁的动态背景动画 */
+#yhy-movie-app-download:before,
+#yhy-movie-app-download:after,
+#yhy-movie-app-download .yhy-app-colorwash,
+#yhy-movie-app-download .yhy-app-sweep,
+#yhy-movie-app-download .yhy-app-inner:before,
+#yhy-movie-app-download .yhy-app-inner:after{
+  animation:none!important;
+}
+/* 拉开影视APP与环球资源站的上下距离；不修改资源站模块本身 */
+#yhy-movie-app-download{
+  margin-bottom:48px!important;
+}
+@media(max-width:767px){
+  #yhy-movie-app-download{
+    margin-bottom:42px!important;
+  }
+}
+</style>
+
 <!-- 尤湖沿环球资源站：独立大模块，样式仅作用于本模块 -->
 <section id="yhy-resource-feature" aria-label="尤湖沿·环球资源站">
   <div class="yhy-rf-colorwash" aria-hidden="true"></div>
