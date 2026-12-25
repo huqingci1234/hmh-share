@@ -1,0 +1,49 @@
+/* 尤湖沿 GitHub 开源软件商店：独立样式，严格限定在 #yhy-github-store */
+#yhy-github-store{--gs-ink:#172b4d;--gs-muted:#61738d;--gs-line:#dce8f5;--gs-blue:#2563eb;position:relative;isolation:isolate;margin:24px 0 30px;padding:clamp(16px,3vw,28px);overflow:hidden;border:1px solid #d8e8fb;border-radius:24px;background:radial-gradient(circle at 5% 0%,rgba(96,165,250,.22),transparent 34%),radial-gradient(circle at 100% 100%,rgba(192,132,252,.17),transparent 34%),linear-gradient(135deg,#f5fbff,#fff 48%,#fbf7ff);box-shadow:0 12px 32px rgba(42,94,150,.09);color:var(--gs-ink);font-family:inherit}
+#yhy-github-store *{box-sizing:border-box}
+#yhy-github-store .gs-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#yhy-github-store .gs-eyebrow{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border:1px solid #c8ddf6;border-radius:999px;background:#fff;color:#2863a5;font-size:11px;font-weight:850;letter-spacing:.5px}
+#yhy-github-store .gs-live{width:7px;height:7px;border-radius:50%;background:#16b981;box-shadow:0 0 0 4px #d1fae5}
+#yhy-github-store h2{margin:12px 0 7px;color:#17365f;font-size:clamp(24px,4.4vw,34px);font-weight:950;line-height:1.25}
+#yhy-github-store .gs-intro{max-width:760px;margin:0;color:#5b708b;font-size:14px;line-height:1.8}
+#yhy-github-store .gs-tools{display:flex;gap:8px;flex-wrap:wrap}
+#yhy-github-store button,#yhy-github-store input,#yhy-github-store select{font:inherit}
+#yhy-github-store .gs-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:8px 13px;border:1px solid #c9d9ec;border-radius:11px;background:#fff;color:#315477;font-size:12px;font-weight:800;cursor:pointer}
+#yhy-github-store .gs-btn:hover{border-color:#8bb8ed;background:#f5faff}
+#yhy-github-store .gs-search{display:flex;gap:9px;margin:20px 0 13px}
+#yhy-github-store .gs-search input{flex:1;min-width:0;min-height:48px;padding:0 15px;border:1px solid #cbdcf0;border-radius:13px;background:rgba(255,255,255,.94);color:#193653;font-size:14px;outline:none}
+#yhy-github-store .gs-search input:focus{border-color:#5797e8;box-shadow:0 0 0 3px rgba(59,130,246,.12)}
+#yhy-github-store .gs-search .gs-btn{min-width:88px;background:linear-gradient(110deg,#1679c7,#425de0);border:0;color:#fff}
+#yhy-github-store .gs-filters{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 17px}
+#yhy-github-store .gs-chip{padding:7px 11px;border:1px solid #d7e3f1;border-radius:999px;background:#fff;color:#58708c;font-size:11px;font-weight:750;cursor:pointer}
+#yhy-github-store .gs-chip[aria-pressed=true]{border-color:#77a9e9;background:#eaf4ff;color:#1556a0;box-shadow:0 2px 8px rgba(37,99,235,.08)}
+#yhy-github-store .gs-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 12px;color:#647b96;font-size:12px}
+#yhy-github-store .gs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#yhy-github-store .gs-card{min-width:0;padding:15px;border:1px solid #dfebf7;border-radius:16px;background:rgba(255,255,255,.9);box-shadow:0 4px 14px rgba(45,91,140,.045);cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+#yhy-github-store .gs-card:hover{transform:translateY(-2px);border-color:#a8c9ef;box-shadow:0 9px 20px rgba(45,91,140,.1)}
+#yhy-github-store .gs-card-head{display:flex;align-items:center;gap:9px;min-width:0}
+#yhy-github-store .gs-avatar{width:34px;height:34px;flex:none;border-radius:10px;background:#edf4fb;object-fit:cover}
+#yhy-github-store .gs-name{min-width:0;color:#183d69;font-size:14px;font-weight:900;overflow-wrap:anywhere}
+#yhy-github-store .gs-repo{margin-top:2px;color:#7890a9;font-size:10px;overflow-wrap:anywhere}
+#yhy-github-store .gs-desc{display:-webkit-box;min-height:57px;margin:11px 0 12px;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:3;color:#536a84;font-size:12px;line-height:1.6}
+#yhy-github-store .gs-badges{display:flex;gap:5px;flex-wrap:wrap}
+#yhy-github-store .gs-badge{padding:4px 7px;border-radius:7px;background:#eff6ff;color:#35669a;font-size:10px;font-weight:750}
+#yhy-github-store .gs-stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;color:#72869d;font-size:10px}
+#yhy-github-store .gs-empty,#yhy-github-store .gs-loading{padding:26px 14px;border:1px dashed #c9d9ec;border-radius:15px;background:rgba(255,255,255,.7);color:#637a95;text-align:center;font-size:13px;line-height:1.8}
+#yhy-github-store .gs-detail{margin-top:17px;padding:17px;border:1px solid #cfe0f3;border-radius:17px;background:rgba(255,255,255,.96)}
+#yhy-github-store .gs-detail h3{margin:0 0 8px;color:#173b68;font-size:19px;font-weight:900}
+#yhy-github-store .gs-detail p{color:#5c7189;font-size:12px;line-height:1.7}
+#yhy-github-store .gs-release{margin-top:12px;padding:13px;border:1px solid #e0eaf5;border-radius:13px;background:#fbfdff}
+#yhy-github-store .gs-release-title{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#23496f;font-size:13px;font-weight:850}
+#yhy-github-store .gs-assets{display:grid;gap:7px;margin-top:10px}
+#yhy-github-store .gs-asset{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border:1px solid #e1eaf4;border-radius:10px;background:#fff}
+#yhy-github-store .gs-asset-name{min-width:0;color:#435d79;font-size:11px;overflow-wrap:anywhere}
+#yhy-github-store .gs-asset-actions{display:flex;align-items:center;gap:6px;flex:none}
+#yhy-github-store .gs-asset a{color:#1768b7;font-size:11px;font-weight:850;text-decoration:none}
+#yhy-github-store .gs-asset small{display:block;color:#8799ad;font-size:10px}
+#yhy-github-store .gs-detail-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#yhy-github-store .gs-foot{margin:15px 0 0;padding-top:12px;border-top:1px solid #e0eaf4;color:#8192a5;font-size:10px;line-height:1.7}
+#yhy-github-store .gs-hidden{display:none!important}
+@media(max-width:760px){#yhy-github-store .gs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#yhy-github-store{padding:17px 13px;border-radius:18px}#yhy-github-store .gs-grid{grid-template-columns:1fr}#yhy-github-store .gs-search{gap:6px}#yhy-github-store .gs-search .gs-btn{min-width:68px;padding:8px}#yhy-github-store .gs-card{padding:13px}#yhy-github-store .gs-desc{min-height:0}}
+@media(prefers-reduced-motion:reduce){#yhy-github-store .gs-card{transition:none}}
