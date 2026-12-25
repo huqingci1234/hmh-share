@@ -47,3 +47,29 @@
 @media(max-width:760px){#yhy-github-store .gs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){#yhy-github-store{padding:17px 13px;border-radius:18px}#yhy-github-store .gs-grid{grid-template-columns:1fr}#yhy-github-store .gs-search{gap:6px}#yhy-github-store .gs-search .gs-btn{min-width:68px;padding:8px}#yhy-github-store .gs-card{padding:13px}#yhy-github-store .gs-desc{min-height:0}}
 @media(prefers-reduced-motion:reduce){#yhy-github-store .gs-card{transition:none}}
+
+
+/* 统一模块内容左对齐：标题、说明、筛选、卡片与详情条目 */
+#yhy-github-store,
+#yhy-github-store .gs-top,
+#yhy-github-store .gs-top > div,
+#yhy-github-store .gs-meta,
+#yhy-github-store .gs-filters,
+#yhy-github-store .gs-grid,
+#yhy-github-store .gs-card,
+#yhy-github-store .gs-detail,
+#yhy-github-store .gs-release,
+#yhy-github-store .gs-asset,
+#yhy-github-store .gs-empty,
+#yhy-github-store .gs-loading {
+  text-align: left;
+}
+#yhy-github-store .gs-meta {
+  justify-content: flex-start;
+}
+#yhy-github-store .gs-asset {
+  justify-content: flex-start;
+}
+#yhy-github-store .gs-asset-actions {
+  margin-left: auto;
+}
