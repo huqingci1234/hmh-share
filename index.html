@@ -320,6 +320,34 @@
 }
 </style>
 
+
+<style id="yhy-module-layer-fix">
+/* 修复APP动态背景与环球资源站的层叠关系：光效限制在APP自身，资源模块独立显示在上层 */
+#yhy-movie-app-download{
+  position:relative!important;
+  z-index:0!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  contain:paint!important;
+}
+#yhy-movie-app-download:before,
+#yhy-movie-app-download:after,
+#yhy-movie-app-download .yhy-app-colorwash,
+#yhy-movie-app-download .yhy-app-sweep{
+  pointer-events:none!important;
+}
+#yhy-resource-feature{
+  position:relative!important;
+  z-index:2!important;
+  isolation:isolate!important;
+  clear:both!important;
+  transform:none!important;
+}
+#yhy-resource-feature .yhy-rf-colorwash,
+#yhy-resource-feature .yhy-rf-sweep{
+  pointer-events:none!important;
+}
+</style>
 </head>
 <body class="bg-transparent text-slate-800">
 
