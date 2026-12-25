@@ -433,6 +433,70 @@ fetch("./notice.md")
 @media(max-width:767px){#yhy-movie-app-download{width:100%;max-width:360px;margin:18px 0 22px}#yhy-movie-app-download .yhy-app-inner{padding:19px 12px 14px}#yhy-movie-app-download .yhy-app-eyebrow{font-size:8px;letter-spacing:.9px}}
 @media(max-width:350px){#yhy-movie-app-download .yhy-app-qq{gap:4px;padding:8px 3px}#yhy-movie-app-download .yhy-app-qq b{font-size:10px}#yhy-movie-app-download .yhy-app-brand{gap:6px;padding:9px 6px}}
 @media(prefers-reduced-motion:reduce){#yhy-movie-app-download:before,#yhy-movie-app-download:after,#yhy-movie-app-download .yhy-app-colorwash,#yhy-movie-app-download .yhy-app-sweep,#yhy-movie-app-download .yhy-app-live-dot{animation:none!important}}
+
+/* 与环球资源站统一外边距和宽度：桌面左右各留20px，手机铺满可用宽度 */
+@media(min-width:768px){
+  #yhy-movie-app-download{
+    width:calc(100% - 40px)!important;
+    max-width:none!important;
+    margin:24px auto 28px!important;
+  }
+}
+@media(max-width:767px){
+  #yhy-movie-app-download{
+    width:100%!important;
+    max-width:none!important;
+    margin:18px 0 22px!important;
+  }
+}
+/* 卡片内部增加低对比度流动光影，始终压在文字下方 */
+#yhy-movie-app-download .yhy-app-inner{
+  isolation:isolate;
+  overflow:hidden;
+}
+#yhy-movie-app-download .yhy-app-inner:before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:-22%;
+  pointer-events:none;
+  opacity:.42;
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(58,190,255,.22),transparent 36%),
+    radial-gradient(ellipse at 88% 32%,rgba(210,120,255,.18),transparent 34%),
+    radial-gradient(ellipse at 52% 92%,rgba(50,220,177,.19),transparent 38%);
+  background-size:150% 150%;
+  animation:yhyAppTextAurora 16s ease-in-out infinite alternate;
+}
+#yhy-movie-app-download .yhy-app-inner:after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(112deg,transparent 35%,rgba(255,255,255,0) 43%,rgba(255,255,255,.34) 50%,rgba(255,255,255,0) 57%,transparent 65%);
+  background-size:240% 100%;
+  animation:yhyAppInnerSweep 10s ease-in-out infinite;
+}
+#yhy-movie-app-download .yhy-app-inner>*{
+  position:relative;
+  z-index:1;
+}
+@keyframes yhyAppTextAurora{
+  0%{transform:translate3d(-2%,-1%,0) scale(.98);background-position:0% 0%}
+  50%{transform:translate3d(2%,2%,0) scale(1.04);background-position:70% 45%}
+  100%{transform:translate3d(-1%,1%,0) scale(1.02);background-position:100% 100%}
+}
+@keyframes yhyAppInnerSweep{
+  0%,15%{background-position:130% 0;opacity:0}
+  32%{opacity:.8}
+  65%,100%{background-position:-130% 0;opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  #yhy-movie-app-download .yhy-app-inner:before,
+  #yhy-movie-app-download .yhy-app-inner:after{animation:none!important}
+}
+
 </style>
 
 <!-- 尤湖沿环球资源站：独立大模块，样式仅作用于本模块 -->
