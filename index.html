@@ -385,7 +385,7 @@ fetch("./notice.md")
 <section id="yhy-movie-app-download" aria-label="尤湖沿科技影视APP下载">
   <div class="yhy-app-colorwash" aria-hidden="true"></div><div class="yhy-app-sweep" aria-hidden="true"></div>
   <div class="yhy-app-inner">
-    <h2>尤湖沿科技影视APP</h2>
+    <h2><span class="yhy-app-title-a">尤湖沿科技</span><span class="yhy-app-title-b">影视APP</span></h2>
     <div class="yhy-app-footer">尤湖沿科技（香港）事业部与尤湖沿科技（希腊）事业部<br>共同开发与维护</div>
     <div class="yhy-app-brands">
       <div class="yhy-app-brand"><span><b>UC网盘</b><small>所有资源</small></span></div>
@@ -747,61 +747,75 @@ fetch("./notice.md")
 </style>
 
 <style id="yhy-app-text-chroma">
-/* APP重点文字采用高对比彩色渐变，约3秒循环；仅影响APP模块文字 */
-#yhy-movie-app-download h2,
-#yhy-movie-app-download .yhy-app-footer,
+/* 仅标题做连续双色接力变化；正文保持高对比静态颜色 */
+#yhy-movie-app-download h2{
+  color:#145b9f!important;
+  -webkit-text-fill-color:initial!important;
+  background:none!important;
+  text-shadow:none!important;
+}
+#yhy-movie-app-download .yhy-app-title-a,
+#yhy-movie-app-download .yhy-app-title-b{
+  display:inline;
+  color:#145b9f;
+  -webkit-text-fill-color:currentColor!important;
+}
+#yhy-movie-app-download .yhy-app-title-a{animation:yhyTitleColor 6s linear infinite}
+#yhy-movie-app-download .yhy-app-title-b{animation:yhyTitleColor 6s linear infinite;animation-delay:-3s}
+@keyframes yhyTitleColor{
+  0%,100%{color:#145b9f}
+  25%{color:#5142bd}
+  50%{color:#087f83}
+  75%{color:#a52c78}
+}
+/* 保持事业部文字直接显示，不加框 */
+#yhy-movie-app-download .yhy-app-footer{
+  color:#526f8b!important;
+  -webkit-text-fill-color:#526f8b!important;
+  background:none!important;
+  border:0!important;
+  padding:0!important;
+  margin:10px 0 0!important;
+  box-shadow:none!important;
+}
+/* 其余标题、下载文字、群号均使用清晰深色，不做动画 */
 #yhy-movie-app-download .yhy-app-brand b,
 #yhy-movie-app-download .yhy-app-heading,
 #yhy-movie-app-download .yhy-app-link-copy b,
 #yhy-movie-app-download .yhy-app-update-copy b,
 #yhy-movie-app-download .yhy-app-qq-label,
 #yhy-movie-app-download .yhy-app-qq b{
-  background-image:linear-gradient(100deg,#145b9f 0%,#5142bd 22%,#087f83 45%,#a52c78 68%,#145b9f 100%)!important;
-  background-size:240% 100%!important;
-  background-position:0% 50%;
-  -webkit-background-clip:text!important;
-  background-clip:text!important;
-  -webkit-text-fill-color:transparent!important;
   color:#174f83!important;
-  animation:yhyAppTextChroma 3s ease-in-out infinite!important;
-}
-#yhy-movie-app-download .yhy-app-footer{
-  border-color:#dcecff!important;
+  -webkit-text-fill-color:#174f83!important;
+  background:none!important;
+  animation:none!important;
 }
 #yhy-movie-app-download .yhy-app-link-copy small,
 #yhy-movie-app-download .yhy-app-brand small,
-#yhy-movie-app-download .yhy-app-update-copy small{
-  color:#526f8b!important;
+#yhy-movie-app-download .yhy-app-update-copy small{color:#526f8b!important}
+/* 白色静态底板：关闭各层背景漂移、扫光和旋转光效 */
+#yhy-movie-app-download{
+  background:#fff!important;
+  border:1px solid #dceaf4!important;
+  box-shadow:0 8px 26px rgba(49,111,151,.12)!important;
 }
-@keyframes yhyAppTextChroma{
-  0%{background-position:0% 50%}
-  50%{background-position:100% 50%}
-  100%{background-position:0% 50%}
-}
-@media(prefers-reduced-motion:reduce){
-  #yhy-movie-app-download h2,
-  #yhy-movie-app-download .yhy-app-footer,
-  #yhy-movie-app-download .yhy-app-brand b,
-  #yhy-movie-app-download .yhy-app-heading,
-  #yhy-movie-app-download .yhy-app-link-copy b,
-  #yhy-movie-app-download .yhy-app-update-copy b,
-  #yhy-movie-app-download .yhy-app-qq-label,
-  #yhy-movie-app-download .yhy-app-qq b{
-    animation:none!important;
-    background-position:50% 50%!important;
-  }
-}
-/* 用户要求：移除网盘品牌图标，只保留文字；事业部落款不再加框或分隔线 */
-#yhy-movie-app-download .yhy-app-brand{justify-content:flex-start!important;padding:11px 12px!important}
-#yhy-movie-app-download .yhy-app-logo{display:none!important}
-#yhy-movie-app-download .yhy-app-footer{
-  margin:10px 0 0!important;
-  padding:0!important;
-  border:0!important;
-  border-radius:0!important;
+#yhy-movie-app-download:before,
+#yhy-movie-app-download:after,
+#yhy-movie-app-download .yhy-app-colorwash,
+#yhy-movie-app-download .yhy-app-sweep,
+#yhy-movie-app-download .yhy-app-inner:before,
+#yhy-movie-app-download .yhy-app-inner:after{
+  display:none!important;
+  animation:none!important;
   background:none!important;
-  box-shadow:none!important;
-  text-shadow:none!important;
+}
+#yhy-movie-app-download .yhy-app-inner{
+  background:#fff!important;
+}
+#yhy-movie-app-download .yhy-app-live-dot{animation:none!important}
+@media(prefers-reduced-motion:reduce){
+  #yhy-movie-app-download .yhy-app-title-a,
+  #yhy-movie-app-download .yhy-app-title-b{animation:none!important;color:#145b9f!important}
 }
 </style>
 
