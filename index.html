@@ -460,7 +460,27 @@ fetch("./notice.md")
 @keyframes yhyAppDotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.65;transform:scale(.82)}}
 @media(max-width:767px){#yhy-movie-app-download{width:100%;max-width:360px;margin:18px 0 22px}#yhy-movie-app-download .yhy-app-inner{padding:19px 12px 14px}#yhy-movie-app-download .yhy-app-eyebrow{font-size:8px;letter-spacing:.9px}}
 @media(max-width:350px){#yhy-movie-app-download .yhy-app-qq{gap:4px;padding:8px 3px}#yhy-movie-app-download .yhy-app-qq b{font-size:10px}#yhy-movie-app-download .yhy-app-brand{gap:6px;padding:9px 6px}}
-@media(prefers-reduced-motion:reduce){#yhy-movie-app-download:before,#yhy-movie-app-download:after,#yhy-movie-app-download .yhy-app-colorwash,#yhy-movie-app-download .yhy-app-sweep,#yhy-movie-app-download .yhy-app-live-dot{animation:none!important}}
+@media(prefers-reduced-motion:reduce){#yhy-movie-app-download:before,#yhy-movie-app-download:after,#yhy-movie-app-download .yhy-app-colorwash,#yhy-movie-app-download .yhy-app-sweep,#yhy-movie-app-download .yhy-app-live-dot{animation:none!important}
+
+/* 用户明确要求：APP模块整体直接铺开显示，取消外层和内层整块套框 */
+#yhy-movie-app-download{
+  padding:0!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+}
+#yhy-movie-app-download .yhy-app-inner{
+  padding:20px 0 16px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+}
+}
 
 /* 与环球资源站统一外边距和宽度：桌面左右各留20px，手机铺满可用宽度 */
 @media(min-width:768px){
