@@ -375,8 +375,8 @@ fetch("./notice.md")
     </a>
     <div class="yhy-app-qq-label">官方交流群</div>
     <div class="yhy-app-qqs">
-      <div class="yhy-app-qq"><span class="yhy-app-qq-icon">QQ群</span><b>571111598</b></div>
-      <div class="yhy-app-qq"><span class="yhy-app-qq-icon">QQ群</span><b>956979768</b></div>
+      <div class="yhy-app-qq"><span class="yhy-app-qq-icon" aria-hidden="true">🐧</span><b>571111598</b></div>
+      <div class="yhy-app-qq"><span class="yhy-app-qq-icon" aria-hidden="true">🐧</span><b>956979768</b></div>
     </div>
   </div>
 </section>
@@ -600,6 +600,104 @@ fetch("./notice.md")
   content:none!important;
   display:none!important;
 }
+
+/* 视觉升级：强化模块背景、标题层级、卡片质感与群入口识别；仅作用于APP下载模块 */
+#yhy-movie-app-download{
+  padding:5px!important;
+  border:1px solid rgba(255,255,255,.96)!important;
+  border-radius:26px!important;
+  background:linear-gradient(118deg,#18b9e8 0%,#6575f5 27%,#b65ee9 53%,#f36fae 76%,#37cda9 100%)!important;
+  box-shadow:0 16px 42px rgba(47,91,166,.22),0 0 0 1px rgba(106,156,255,.16),0 0 30px rgba(145,104,239,.18)!important;
+}
+#yhy-movie-app-download:before{
+  inset:-32%!important;opacity:1!important;filter:blur(11px)!important;
+  background:conic-gradient(from 0deg,#21d4fd 0%,#5b75ff 18%,#a855f7 37%,#f45ca8 55%,#ffb45e 72%,#32d6a0 88%,#21d4fd 100%)!important;
+}
+#yhy-movie-app-download .yhy-app-inner{
+  border:1px solid rgba(255,255,255,.98)!important;
+  border-radius:21px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.985) 0%,rgba(244,250,255,.97) 48%,rgba(255,246,252,.98) 100%)!important;
+  box-shadow:inset 0 1px 0 #fff,0 8px 24px rgba(36,76,130,.08)!important;
+  padding:23px 17px 18px!important;
+}
+#yhy-movie-app-download h2{
+  margin:2px 0 12px!important;
+  font-size:clamp(25px,4.5vw,32px)!important;
+  font-weight:950!important;letter-spacing:.4px!important;line-height:1.25!important;
+  color:#173d68!important;
+  text-shadow:0 2px 0 #fff,0 7px 20px rgba(72,117,185,.16)!important;
+}
+#yhy-movie-app-download .yhy-app-footer{
+  margin:0 0 19px!important;padding:10px 12px!important;
+  border:1px solid rgba(98,145,203,.19)!important;border-radius:12px!important;
+  background:linear-gradient(100deg,rgba(226,244,255,.78),rgba(241,235,255,.78),rgba(255,235,245,.72))!important;
+  color:#4b668c!important;font-size:11px!important;font-weight:750!important;
+  letter-spacing:.25px!important;line-height:1.9!important;
+}
+#yhy-movie-app-download .yhy-app-brands{gap:10px!important}
+#yhy-movie-app-download .yhy-app-brand{
+  padding:12px 10px!important;border-radius:15px!important;
+  border:1px solid rgba(111,157,207,.22)!important;
+  background:linear-gradient(135deg,#fff 0%,#edf8ff 58%,#f9efff 100%)!important;
+  box-shadow:0 7px 18px rgba(62,105,165,.10),inset 0 1px 0 #fff!important;
+}
+#yhy-movie-app-download .yhy-app-logo,
+#yhy-movie-app-download .yhy-app-mini{box-shadow:0 5px 13px rgba(54,91,157,.22)!important}
+#yhy-movie-app-download .yhy-app-heading{
+  margin:22px 0 12px!important;color:#244d78!important;
+  font-size:15px!important;font-weight:900!important;letter-spacing:.3px!important;
+}
+#yhy-movie-app-download .yhy-app-links{gap:10px!important}
+#yhy-movie-app-download .yhy-app-links>a{
+  padding:11px 12px!important;border-radius:14px!important;
+  border:1px solid rgba(105,151,201,.22)!important;
+  background:linear-gradient(105deg,#fff 0%,#f0f8ff 62%,#fff4fa 100%)!important;
+  box-shadow:0 5px 15px rgba(53,91,146,.075),inset 0 1px 0 #fff!important;
+}
+#yhy-movie-app-download .yhy-app-link-copy b{font-size:14px!important;font-weight:900!important;color:#23466b!important}
+#yhy-movie-app-download .yhy-app-link-copy small{font-size:11px!important;color:#7187a4!important}
+#yhy-movie-app-download .yhy-app-update{
+  margin-top:15px!important;padding:12px!important;border-radius:14px!important;
+  border:1px solid rgba(106,140,213,.28)!important;
+  background:linear-gradient(105deg,#e3f5ff 0%,#eceeff 52%,#ffedf6 100%)!important;
+  box-shadow:0 7px 18px rgba(76,103,174,.12)!important;
+}
+#yhy-movie-app-download .yhy-app-update-copy b{font-size:14px!important;font-weight:900!important;color:#2c4d7b!important}
+#yhy-movie-app-download .yhy-app-qq-label{
+  margin:17px 0 9px!important;color:#395f89!important;
+  font-size:13px!important;font-weight:900!important;letter-spacing:.6px!important;
+}
+#yhy-movie-app-download .yhy-app-qqs{gap:9px!important}
+#yhy-movie-app-download .yhy-app-qq{
+  justify-content:flex-start!important;padding:9px 8px!important;gap:7px!important;
+  border:1px solid rgba(93,143,204,.24)!important;border-radius:13px!important;
+  background:linear-gradient(130deg,#fff 0%,#eef7ff 100%)!important;
+  box-shadow:0 5px 14px rgba(50,96,159,.09),inset 0 1px 0 #fff!important;
+}
+#yhy-movie-app-download .yhy-app-qq-icon{
+  width:29px!important;height:29px!important;border-radius:10px!important;
+  background:linear-gradient(145deg,#d9f1ff,#cbdcff)!important;
+  color:#2475d5!important;font-size:17px!important;line-height:1!important;
+  box-shadow:0 3px 9px rgba(44,107,190,.13)!important;
+}
+#yhy-movie-app-download .yhy-app-qq b{
+  color:#294e78!important;font-size:12px!important;font-weight:900!important;
+  font-variant-numeric:tabular-nums!important;letter-spacing:.1px!important;
+}
+@media(max-width:767px){
+  #yhy-movie-app-download{padding:4px!important;border-radius:23px!important}
+  #yhy-movie-app-download .yhy-app-inner{padding:20px 12px 15px!important}
+  #yhy-movie-app-download h2{font-size:25px!important}
+  #yhy-movie-app-download .yhy-app-footer{font-size:10px!important;padding:9px 7px!important}
+  #yhy-movie-app-download .yhy-app-qq{justify-content:center!important;gap:5px!important;padding:8px 4px!important}
+  #yhy-movie-app-download .yhy-app-qq-icon{width:27px!important;height:27px!important}
+  #yhy-movie-app-download .yhy-app-qq b{font-size:11px!important}
+}
+@media(max-width:350px){
+  #yhy-movie-app-download .yhy-app-qq{gap:3px!important}
+  #yhy-movie-app-download .yhy-app-qq b{font-size:10px!important}
+}
+
 </style>
 
         
