@@ -497,7 +497,24 @@ fetch("./notice.md")
   #yhy-movie-app-download .yhy-app-inner:after{animation:none!important}
 }
 
-</style>
+
+/* 手机端加强APP模块外围彩色边框，让颜色更饱满、边缘更清晰 */
+@media(max-width:767px){
+  #yhy-movie-app-download{
+    padding:4px!important;
+    border:1px solid rgba(255,255,255,.98)!important;
+    background:linear-gradient(125deg,#39c8ff 0%,#8b65ff 32%,#ff65b5 64%,#39d9a8 100%)!important;
+    box-shadow:0 0 0 1px rgba(87,164,255,.32),0 7px 24px rgba(56,128,210,.28),0 0 18px rgba(129,91,255,.22)!important;
+  }
+  #yhy-movie-app-download:before{
+    inset:-28%!important;
+    opacity:1!important;
+    filter:blur(5px)!important;
+    background:conic-gradient(from 0deg,#00d9ff 0%,#5d70ff 20%,#c45cff 38%,#ff4fa3 56%,#ffb347 72%,#25e0b0 88%,#00d9ff 100%)!important;
+    animation:yhyAppHaloRotate 5s linear infinite!important;
+  }
+}
+
 
 <!-- 尤湖沿环球资源站：独立大模块，样式仅作用于本模块 -->
 <section id="yhy-resource-feature" aria-label="尤湖沿·环球资源站">
