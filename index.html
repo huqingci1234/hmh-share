@@ -3048,5 +3048,66 @@ https://pan.xunlei.com/s/VP7Agr2MJjR-m3buibeFRFOGA1?pwd=agid#
 #yhy-resource-feature .yhy-rf-tags span::after{content:"↗";position:absolute;top:4px;right:7px;font-size:10px;line-height:1;font-weight:900;color:rgba(255,255,255,.9);text-shadow:0 1px 3px rgba(0,0,0,.18)}
 @media(max-width:600px){#yhy-resource-feature .yhy-rf-tags{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important}#yhy-resource-feature .yhy-rf-tags span{min-width:0;width:100%;padding:9px 22px 9px 8px!important;font-size:12px!important}}
 </style>
+
+<style id="yhy-app-coordinated-motion-20261225">
+/* APP模块统一动态：整块扫光与文字变色同周期同步；不触碰资源站及其他模块 */
+#yhy-movie-app-download{position:relative!important;isolation:isolate!important}
+#yhy-movie-app-download .yhy-app-inner{position:relative!important;z-index:1!important}
+#yhy-movie-app-download:before{
+  content:""!important;display:block!important;position:absolute!important;
+  z-index:2!important;top:-8%!important;bottom:-8%!important;left:-58%!important;
+  width:42%!important;inset-inline-end:auto!important;inset-inline-start:-58%!important;
+  pointer-events:none!important;border-radius:0!important;filter:none!important;opacity:0!important;
+  background:linear-gradient(105deg,transparent 0%,rgba(90,190,255,.035) 28%,rgba(255,255,255,.72) 49%,rgba(164,133,255,.16) 61%,transparent 100%)!important;
+  transform:skewX(-16deg)!important;
+  animation:yhyAppUnifiedSweep 8s ease-in-out infinite!important;
+}
+#yhy-movie-app-download .yhy-app-title-a,
+#yhy-movie-app-download .yhy-app-title-b,
+#yhy-movie-app-download .yhy-app-footer,
+#yhy-movie-app-download .yhy-app-brand b,
+#yhy-movie-app-download .yhy-app-heading,
+#yhy-movie-app-download .yhy-app-link-copy b,
+#yhy-movie-app-download .yhy-app-update-copy b,
+#yhy-movie-app-download .yhy-app-qq-label,
+#yhy-movie-app-download .yhy-app-qq b{
+  animation:yhyAppUnifiedText 8s linear infinite!important;
+  -webkit-text-fill-color:currentColor!important;
+  text-shadow:none!important;
+}
+#yhy-movie-app-download .yhy-app-title-a,
+#yhy-movie-app-download .yhy-app-title-b{animation-delay:0s!important}
+#yhy-movie-app-download .yhy-app-footer{animation-delay:.12s!important}
+#yhy-movie-app-download .yhy-app-brand b{animation-delay:.18s!important}
+#yhy-movie-app-download .yhy-app-heading{animation-delay:.24s!important}
+#yhy-movie-app-download .yhy-app-link-copy b{animation-delay:.3s!important}
+#yhy-movie-app-download .yhy-app-update-copy b{animation-delay:.36s!important}
+#yhy-movie-app-download .yhy-app-qq-label{animation-delay:.42s!important}
+#yhy-movie-app-download .yhy-app-qq b{animation-delay:.48s!important}
+@keyframes yhyAppUnifiedSweep{
+  0%,8%{left:-58%;opacity:0}
+  18%{opacity:1}
+  72%{opacity:.9}
+  92%,100%{left:118%;opacity:0}
+}
+@keyframes yhyAppUnifiedText{
+  0%,100%{color:#145b9f}
+  25%{color:#5542b8}
+  50%{color:#087f83}
+  75%{color:#a52c78}
+}
+@media(prefers-reduced-motion:reduce){
+  #yhy-movie-app-download:before{animation:none!important;display:none!important}
+  #yhy-movie-app-download .yhy-app-title-a,
+  #yhy-movie-app-download .yhy-app-title-b,
+  #yhy-movie-app-download .yhy-app-footer,
+  #yhy-movie-app-download .yhy-app-brand b,
+  #yhy-movie-app-download .yhy-app-heading,
+  #yhy-movie-app-download .yhy-app-link-copy b,
+  #yhy-movie-app-download .yhy-app-update-copy b,
+  #yhy-movie-app-download .yhy-app-qq-label,
+  #yhy-movie-app-download .yhy-app-qq b{animation:none!important;color:#145b9f!important}
+}
+</style>
 </body>
             </html>
