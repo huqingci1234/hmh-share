@@ -62,7 +62,7 @@
     $("#gs-mirror-save").addEventListener("click",()=>{
       const val=input.value.trim(),error=$("#gs-mirror-error");
       if(!val){error.textContent="请填写镜像模板；如需直连官方地址，请点击“恢复原始下载”。";return;}
-      if(!/^https?:\\/\\//i.test(val)||!val.includes("{url}")){error.textContent="格式不正确：请使用 http:// 或 https:// 开头，并包含 {url}。";return;}
+      if(!(val.startsWith("https://")||val.startsWith("http://"))||!val.includes("{url}")){error.textContent="格式不正确：请使用 http:// 或 https:// 开头，并包含 {url}。";return;}
       try{new URL(val.replace("{url}",encodeURIComponent("https://github.com/example/release")));}catch(_){error.textContent="镜像地址格式无法识别，请检查后重试。";return;}
       state.mirror=val;localStorage.setItem("yhyGithubMirror",val);$("#gs-mirror-state").textContent="已启用自定义镜像";closeMirrorDialog();
     });
