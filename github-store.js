@@ -46,7 +46,30 @@
   $("#gs-sort").addEventListener("change",search);
   root.querySelectorAll("[data-platform]").forEach(b=>b.addEventListener("click",()=>{state.platform=b.dataset.platform;root.querySelectorAll("[data-platform]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));render();}));
   root.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>{state.category=b.dataset.category;root.querySelectorAll("[data-category]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));render();}));
-  $("#gs-mirror").addEventListener("click",()=>{const v=prompt("输入镜像转换模板，必须包含 {url}，例如 https://你的镜像服务/?url={url}\n留空则恢复 GitHub 原始下载。",state.mirror);if(v===null)return;const val=v.trim();if(val&&(!/^https?:\/\//i.test(val)||!val.includes("{url}"))){alert("模板必须以 http:// 或 https:// 开头，并包含 {url} 占位符。");return;}state.mirror=val;localStorage.setItem("yhyGithubMirror",val);$("#gs-mirror-state").textContent=val?"已启用自定义镜像":"当前使用 GitHub 原始下载";});
+  const mirrorStyle=document.createElement("style");
+  mirrorStyle.textContent='#gs-mirror-dialog{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:18px;box-sizing:border-box}.gs-mirror-backdrop{position:absolute;inset:0;background:rgba(8,18,35,.62);backdrop-filter:blur(4px)}.gs-mirror-panel{position:relative;width:min(100%,460px);box-sizing:border-box;padding:22px;border:1px solid #dbeafe;border-radius:18px;background:#fff;color:#20354d;box-shadow:0 22px 70px rgba(0,0,0,.28)}.gs-mirror-panel h3{margin:0 0 10px;font-size:20px;font-weight:900;color:#173d65}.gs-mirror-panel p{margin:0 0 16px;font-size:13px;line-height:1.7;color:#52677f}.gs-mirror-panel label{display:block;margin:0 0 7px;font-size:13px;font-weight:800}.gs-mirror-panel input{display:block;width:100%;min-height:44px;box-sizing:border-box;padding:10px 12px;border:1px solid #b8cbe0;border-radius:10px;background:#f8fbff;color:#18334e;font-size:14px}.gs-mirror-panel small{display:block;margin-top:8px;color:#718096;line-height:1.6}.gs-mirror-error{min-height:20px;margin-top:8px;color:#dc2626;font-size:12px}.gs-mirror-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}.gs-mirror-actions .gs-btn{min-height:40px;padding:9px 12px;border:1px solid #cbd8e8;border-radius:10px;background:#f5f8fc;color:#244563;font-weight:800}.gs-mirror-actions .gs-mirror-save{border-color:#1677c8;background:#1677c8;color:#fff}@media(max-width:480px){.gs-mirror-panel{padding:18px}.gs-mirror-actions{display:grid;grid-template-columns:1fr 1fr}.gs-mirror-actions .gs-mirror-save{grid-column:1/-1}}';
+  root.appendChild(mirrorStyle);
+  function closeMirrorDialog(){const d=$("#gs-mirror-dialog");if(d)d.remove();}
+  function openMirrorDialog(){
+    closeMirrorDialog();
+    const wrap=document.createElement("div");
+    wrap.id="gs-mirror-dialog";
+    wrap.innerHTML='<div class="gs-mirror-backdrop" data-close="1"></div><section class="gs-mirror-panel" role="dialog" aria-modal="true" aria-labelledby="gs-mirror-title"><h3 id="gs-mirror-title">下载镜像设置</h3><p>填写镜像转换模板，必须包含 <code>{url}</code>，系统会把原始下载地址替换进去。</p><label for="gs-mirror-input">镜像地址模板</label><input id="gs-mirror-input" type="url" placeholder="https://镜像服务/?url={url}" autocomplete="url"><small>留空并点击“恢复原始下载”，即可直接使用 GitHub 官方下载地址。</small><div class="gs-mirror-error" id="gs-mirror-error" role="alert"></div><div class="gs-mirror-actions"><button type="button" class="gs-btn" id="gs-mirror-cancel">取消</button><button type="button" class="gs-btn" id="gs-mirror-reset">恢复原始下载</button><button type="button" class="gs-btn gs-mirror-save" id="gs-mirror-save">保存设置</button></div></section>';
+    root.appendChild(wrap);
+    const input=$("#gs-mirror-input");input.value=state.mirror;
+    $("#gs-mirror-cancel").addEventListener("click",closeMirrorDialog);
+    wrap.querySelector("[data-close]").addEventListener("click",closeMirrorDialog);
+    $("#gs-mirror-reset").addEventListener("click",()=>{state.mirror="";localStorage.removeItem("yhyGithubMirror");$("#gs-mirror-state").textContent="当前使用 GitHub 原始下载";closeMirrorDialog();});
+    $("#gs-mirror-save").addEventListener("click",()=>{
+      const val=input.value.trim(),error=$("#gs-mirror-error");
+      if(!val){error.textContent="请填写镜像模板；如需直连官方地址，请点击“恢复原始下载”。";return;}
+      if(!/^https?:\\/\\//i.test(val)||!val.includes("{url}")){error.textContent="格式不正确：请使用 http:// 或 https:// 开头，并包含 {url}。";return;}
+      try{new URL(val.replace("{url}",encodeURIComponent("https://github.com/example/release")));}catch(_){error.textContent="镜像地址格式无法识别，请检查后重试。";return;}
+      state.mirror=val;localStorage.setItem("yhyGithubMirror",val);$("#gs-mirror-state").textContent="已启用自定义镜像";closeMirrorDialog();
+    });
+    input.focus();
+  }
+  $("#gs-mirror").addEventListener("click",openMirrorDialog);
   $("#gs-mirror-state").textContent=state.mirror?"已启用自定义镜像":"当前使用 GitHub 原始下载";
   loadLocalIndex().then(items=>{if(items.length){state.items=items;render();$("#gs-count").textContent="本站本地目录 · "+items.length+" 个项目；需要联网补充时再点击搜索";$("#gs-total").textContent=fmt(items.length);}else{showStatus("本地项目目录暂不可用。页面其余内容不受影响；需要搜索时再点击搜索按钮。");$("#gs-count").textContent="在线搜索按需启动，避免打开网页时等待外部接口";}}).catch(()=>{showStatus("项目目录暂时不可用。页面其余内容不受影响；需要搜索时再点击搜索按钮。");});
 })();
