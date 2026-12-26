@@ -48,5 +48,5 @@
   root.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>{state.category=b.dataset.category;root.querySelectorAll("[data-category]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));render();}));
   $("#gs-mirror").addEventListener("click",()=>{const v=prompt("输入镜像转换模板，必须包含 {url}，例如 https://你的镜像服务/?url={url}\n留空则恢复 GitHub 原始下载。",state.mirror);if(v===null)return;const val=v.trim();if(val&&(!/^https?:\/\//i.test(val)||!val.includes("{url}"))){alert("模板必须以 http:// 或 https:// 开头，并包含 {url} 占位符。");return;}state.mirror=val;localStorage.setItem("yhyGithubMirror",val);$("#gs-mirror-state").textContent=val?"已启用自定义镜像":"当前使用 GitHub 原始下载";});
   $("#gs-mirror-state").textContent=state.mirror?"已启用自定义镜像":"当前使用 GitHub 原始下载";
-  loadLocalIndex().then(items=>{if(items.length){state.items=items;render();$("#gs-count").textContent="本站已同步目录 · 正在检查更新…";$("#gs-total").textContent=fmt(items.length);}}).finally(search);
+  loadLocalIndex().then(items=>{if(items.length){state.items=items;render();$("#gs-count").textContent="本站本地目录 · "+items.length+" 个项目；需要联网补充时再点击搜索";$("#gs-total").textContent=fmt(items.length);}else{showStatus("本地项目目录暂不可用。页面其余内容不受影响；需要搜索时再点击搜索按钮。");$("#gs-count").textContent="在线搜索按需启动，避免打开网页时等待外部接口";}}).catch(()=>{showStatus("项目目录暂时不可用。页面其余内容不受影响；需要搜索时再点击搜索按钮。");});
 })();
