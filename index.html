@@ -420,8 +420,8 @@
 #yhy-app-kdocs-entry{
   position:relative;width:100%;max-width:none;margin:30px 0 44px;padding:3px;
   box-sizing:border-box;isolation:isolate;overflow:hidden;border:0;border-radius:18px;
-  background:linear-gradient(120deg,#38bdf8,#8b5cf6,#ec4899,#f59e0b,#2dd4bf,#38bdf8);
-  background-size:300% 300%;animation:yhyKdocsBorderFlow 3s ease-in-out infinite;
+  background:linear-gradient(110deg,#ff4d6d,#ff9f43,#ffe66d,#51cf66,#22b8cf,#4c6ef5,#9775fa,#f06595,#ff4d6d);
+  background-size:300% 300%;animation:yhyKdocsBorderFlow 3s ease-in-out infinite alternate;
   box-shadow:0 0 22px rgba(56,189,248,.28),0 12px 38px rgba(139,92,246,.18);
 }
 #yhy-app-kdocs-entry:before,#yhy-app-kdocs-entry:after{
@@ -440,7 +440,8 @@
 #yhy-app-kdocs-entry .yhy-kdocs-inner{
   position:relative;z-index:1;width:100%;max-width:none;margin:0;padding:24px clamp(16px,3vw,30px);
   text-align:left;border-radius:15px;background:linear-gradient(115deg,rgba(247,252,255,.97),rgba(250,247,255,.96),rgba(244,255,252,.97));
-  background:linear-gradient(115deg,rgba(220,245,255,.98),rgba(235,222,255,.98),rgba(255,226,240,.98),rgba(215,255,244,.98),rgba(220,245,255,.98));\n  background-size:400% 400%;animation:yhyKdocsSurfaceFlow 3s linear infinite;
+  background:linear-gradient(110deg,#ff6b6b,#ffb86b,#ffe66d,#8ce99a,#66d9e8,#748ffc,#b197fc,#f783ac,#ff6b6b);
+  background-size:300% 300%;animation:yhyKdocsSurfaceFlow 3s ease-in-out infinite alternate;
 }
 #yhy-app-kdocs-entry h2{
   margin:0 0 10px;text-align:left;color:#185b9a;font-size:clamp(23px,4vw,30px);
@@ -461,7 +462,7 @@
 #yhy-app-kdocs-entry .yhy-kdocs-groups{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px;justify-content:flex-start}
 #yhy-app-kdocs-entry .yhy-kdocs-groups span{padding:8px 11px;border:1px solid #e1edf8;border-radius:10px;background:rgba(255,255,255,.88);color:#315879;font-size:12px;font-weight:750}
 @keyframes yhyKdocsBorderFlow{0%{background-position:0% 50%;filter:hue-rotate(0deg)}50%{background-position:100% 50%;filter:hue-rotate(35deg)}100%{background-position:0% 50%;filter:hue-rotate(0deg)}}
-@keyframes yhyKdocsSurfaceFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes yhyKdocsSurfaceFlow{from{background-position:0% 50%}to{background-position:100% 50%}}
 @keyframes yhyKdocsTopFlow{from{transform:translateX(-9%) scaleX(.82);opacity:.35}to{transform:translateX(9%) scaleX(1.12);opacity:.8}}
 @keyframes yhyKdocsBottomFlow{from{transform:translateX(8%) scaleX(1.1);opacity:.35}to{transform:translateX(-8%) scaleX(.82);opacity:.8}}
 @media(max-width:767px){#yhy-app-kdocs-entry{margin:20px 0 34px;border-radius:15px}#yhy-app-kdocs-entry .yhy-kdocs-inner{padding:20px 15px;border-radius:12px}#yhy-app-kdocs-entry .yhy-kdocs-dept{font-size:12px}#yhy-app-kdocs-entry .yhy-kdocs-slogan{font-size:13px}}
