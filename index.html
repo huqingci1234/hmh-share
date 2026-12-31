@@ -378,7 +378,7 @@
     if (!target) return;
     var controller = window.AbortController ? new AbortController() : null;
     var timer = controller ? window.setTimeout(function () { controller.abort(); }, 4500) : null;
-    fetch("./notice.md", controller ? { signal: controller.signal, cache: "force-cache" } : { cache: "force-cache" })
+    fetch("./notice.md", controller ? { signal: controller.signal, cache: "no-store" } : { cache: "no-store" })
       .then(function (res) { if (!res.ok) throw new Error("公告暂时无法加载"); return res.text(); })
       .then(function (content) {
         if (window.marked && typeof window.marked.parse === "function") {
